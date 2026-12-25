@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WISH — blow out the candles</title>
+  <meta name="description" content="A birthday cake in a dark room, and one thing to do: actually blow. Your breath bends the flames and puts them out, one by one." />
+  <meta name="theme-color" content="#0d0908" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <main class="stage" id="stage">
+
+    <!-- The whole scene — room, cake, candles, flames, smoke — is one canvas
+         driven by a single rAF loop. It is decorative-with-meaning, so it gets
+         a role + label rather than being hidden from assistive tech. -->
+    <canvas id="scene" class="scene" role="img"
+            aria-label="A birthday cake in a dark room with five lit candles"></canvas>
+
+    <!-- ACT 1 — the ask ------------------------------------------------------>
+    <p class="eyebrow" id="eyebrow">make a wish</p>
+
+    <!-- ACT 4 — the payoff. [hidden] until the last candle is out. ----------->
+    <div class="msg" id="msg" hidden>
+      <p class="msg__eyebrow" id="msgEyebrow">every candle out, first try</p>
+      <h1 class="msg__title" id="msgTitle">Happy Birthday</h1>
+      <p class="msg__sub" id="msgSub">make it a good one</p>
+    </div>
+
+    <!-- THE CONTROL ---------------------------------------------------------
+         Two ways in, both first-class. The mic is offered, never forced: it is
+         requested from a click (never on load), and if it is denied, missing,
+         or simply not hearing anything, hold-to-blow runs the identical film. -->
+    <div class="controls" id="controls">
+      <button class="btn btn--mic" id="micBtn" type="button">
+        <span class="btn__mic" aria-hidden="true"></span>
+        <span id="micLabel">Use my breath</span>
+      </button>
+      <button class="btn btn--hold" id="holdBtn" type="button">or hold to blow</button>
+      <p class="note" id="note">Your audio is analysed on-device and never leaves this page.</p>
+    </div>
+
+    <!-- live breath readout — shown only while the mic is actually listening -->
+    <div class="meter" id="meter" hidden aria-hidden="true">
+      <div class="meter__track"><div class="meter__fill" id="meterFill"></div></div>
+      <p class="meter__label" id="meterLabel">listening…</p>
+    </div>
+
+    <button class="replay" id="replay" type="button" hidden>
+      <span aria-hidden="true">↺</span> Again
+    </button>
+
+    <!-- one polite channel for state changes, so the film is followable
+         without seeing it -->
+    <p class="sr-only" role="status" aria-live="polite" id="live"></p>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

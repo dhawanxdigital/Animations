@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALO — Sound, Elevated</title>
+  <meta name="description" content="Animated 3D product cards for HALO headphones — tilt, glare, sound-wave ripples and a magnetic Buy button." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <button class="mode-switch" title="Switch theme" aria-label="Switch theme">
+    <svg class="moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+      stroke-width="2" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+    </svg>
+  </button>
+
+  <header class="masthead">
+    <h1 class="wordmark">HALO</h1>
+    <p class="tagline">Sound, elevated.</p>
+  </header>
+
+  <main class="deck">
+
+    <article class="card" data-accent="amber" style="--i:0">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="ring" aria-hidden="true"></div>
+      <div class="waves" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="ghost" aria-hidden="true">HALO</span>
+
+      <div class="top">
+        <span class="eyebrow">Wireless · ANC</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+
+      <div class="stage">
+        <div class="lift">
+          <img class="product" src="./images/headphone-amber.png"
+            alt="HALO Solar over-ear headphones in amber" width="500" height="654" />
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="row">
+          <h2 class="name">HALO Solar</h2>
+          <span class="price">$299</span>
+        </div>
+        <p class="spec">Active Noise Cancelling · 40h battery</p>
+        <div class="row foot">
+          <span class="rating"><b>4.9</b><span class="stars" aria-hidden="true">★★★★★</span></span>
+          <a class="buy" href="#"><span class="buy__label">Buy <span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-accent="violet" style="--i:1">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="ring" aria-hidden="true"></div>
+      <div class="waves" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="ghost" aria-hidden="true">HALO</span>
+
+      <div class="top">
+        <span class="eyebrow">Wireless · ANC</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+
+      <div class="stage">
+        <div class="lift">
+          <img class="product" src="./images/headphone-violet.png"
+            alt="HALO Nova over-ear headphones in violet" width="500" height="654" />
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="row">
+          <h2 class="name">HALO Nova</h2>
+          <span class="price">$329</span>
+        </div>
+        <p class="spec">Active Noise Cancelling · 40h battery</p>
+        <div class="row foot">
+          <span class="rating"><b>4.8</b><span class="stars" aria-hidden="true">★★★★★</span></span>
+          <a class="buy" href="#"><span class="buy__label">Buy <span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-accent="mint" style="--i:2">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="ring" aria-hidden="true"></div>
+      <div class="waves" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="ghost" aria-hidden="true">HALO</span>
+
+      <div class="top">
+        <span class="eyebrow">Wireless · ANC</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+
+      <div class="stage">
+        <div class="lift">
+          <img class="product" src="./images/headphone-mint.png"
+            alt="HALO Mint over-ear headphones in mint" width="500" height="659" />
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="row">
+          <h2 class="name">HALO Mint</h2>
+          <span class="price">$279</span>
+        </div>
+        <p class="spec">Active Noise Cancelling · 40h battery</p>
+        <div class="row foot">
+          <span class="rating"><b>4.9</b><span class="stars" aria-hidden="true">★★★★★</span></span>
+          <a class="buy" href="#"><span class="buy__label">Buy <span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <script src="./vendor/gsap.min.js" defer></script>
+  <script src="./vendor/vanilla-tilt.min.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+
+</html>

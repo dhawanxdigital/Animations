@@ -1,0 +1,322 @@
+/* ============================================================
+   WISH — blow out the candles
+   Dark warm room, one cake, one thing to do.
+   ============================================================ */
+
+:root{
+  /* palette — everything is lit by candlelight, so the darks are warm */
+  --c-room:#0d0908;
+  --c-room-2:#17100c;
+  --c-flame:#ffb347;
+  --c-flame-hot:#ffe6b0;
+  --c-cream:#f7ece1;
+  --c-muted:rgba(247,236,225,.58);
+  --c-line:rgba(247,236,225,.16);
+
+  --font-display:"Instrument Serif", Georgia, serif;
+  --font-body:"Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  --fs-eyebrow:clamp(12px, 1.5vw, 15px);
+  --fs-title:clamp(44px, 11vw, 132px);
+  --fs-sub:clamp(14px, 2vw, 20px);
+
+  --ease-out:cubic-bezier(.22,.86,.3,1);
+  --dur:.6s;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+/* [hidden] is a hint, not a rule — any author `display` beats it. Make it
+   win so `el.hidden = true` is dependable on flex/grid boxes. */
+[hidden]{ display:none !important; }
+
+html,body{ height:100%; }
+body{
+  margin:0;
+  background:var(--c-room);
+  color:var(--c-cream);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* ============================================================
+   STAGE
+   ============================================================ */
+.stage{
+  position:fixed; inset:0;
+  display:grid;
+  place-items:center;
+  /* the stage itself is the hold-to-blow target, so kill the callout/scroll
+     gestures that would otherwise eat a long press on touch */
+  -webkit-touch-callout:none;
+  -webkit-user-select:none; user-select:none;
+  touch-action:none;
+}
+
+.scene{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  display:block;
+}
+
+/* ============================================================
+   ACT 1 — the ask
+   ============================================================ */
+.eyebrow{
+  position:absolute;
+  top:calc(clamp(28px, 9vh, 92px) + env(safe-area-inset-top));
+  left:0; right:0;              /* centre without a transform GSAP-style trap */
+  width:fit-content;
+  margin:0 auto;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:clamp(20px, 3.4vw, 34px);
+  letter-spacing:.01em;
+  color:var(--c-cream);
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .9s var(--ease-out), transform .9s var(--ease-out);
+  text-shadow:0 2px 30px rgba(0,0,0,.6);
+  pointer-events:none;
+}
+.eyebrow.is-in{ opacity:.92; transform:none; }
+.eyebrow.is-out{ opacity:0; transform:translateY(-8px); transition-duration:.5s; }
+
+/* ============================================================
+   ACT 4 — the payoff
+   ============================================================ */
+.msg{
+  position:absolute;
+  left:0; right:0;
+  top:clamp(60px, 16vh, 190px);
+  width:fit-content;
+  max-width:min(92vw, 900px);
+  margin:0 auto;
+  text-align:center;
+  pointer-events:none;
+  z-index:2;
+}
+.msg__eyebrow{
+  margin:0 0 clamp(6px,1.2vh,14px);
+  font-size:var(--fs-eyebrow);
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--c-flame);
+  opacity:0;
+}
+.msg__title{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:var(--fs-title);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  color:#fff8ee;
+  /* the glow reads as the candlelight coming back up */
+  text-shadow:0 0 60px rgba(255,179,71,.28), 0 6px 40px rgba(0,0,0,.5);
+}
+/* one span per letter — each resolves out of the smoke on its own */
+.msg__ch{
+  display:inline-block;
+  white-space:pre;
+  opacity:0;
+  transform:translateY(.22em);
+  will-change:transform, opacity;
+}
+.msg__sub{
+  margin:clamp(10px,2vh,22px) 0 0;
+  font-size:var(--fs-sub);
+  color:var(--c-muted);
+  opacity:0;
+}
+
+/* ============================================================
+   CONTROLS
+   ============================================================ */
+.controls{
+  position:absolute;
+  left:0; right:0;
+  bottom:calc(clamp(22px, 5vh, 54px) + env(safe-area-inset-bottom));
+  width:fit-content;
+  max-width:92vw;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(8px, 1.4vh, 14px);
+  z-index:3;
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .8s var(--ease-out), transform .8s var(--ease-out);
+}
+.controls.is-in{ opacity:1; transform:none; }
+.controls.is-out{ opacity:0; transform:translateY(10px); pointer-events:none; }
+
+.btn{
+  font-family:inherit;
+  border-radius:999px;
+  cursor:pointer;
+  transition:transform .25s var(--ease-out), background-color .25s, border-color .25s, opacity .25s;
+}
+.btn:focus-visible{
+  outline:2px solid var(--c-flame);
+  outline-offset:3px;
+}
+
+.btn--mic{
+  display:inline-flex; align-items:center; gap:.6em;
+  padding:.78em 1.5em;
+  font-size:clamp(14px, 1.7vw, 16px);
+  font-weight:500;
+  letter-spacing:.01em;
+  color:#1b1109;
+  background:linear-gradient(180deg, #ffd79a, var(--c-flame));
+  border:0;
+  box-shadow:0 10px 34px rgba(255,150,40,.22), 0 2px 0 rgba(255,255,255,.35) inset;
+}
+.btn--mic:hover{ transform:translateY(-2px); }
+.btn--mic:active{ transform:translateY(0); }
+.btn--mic[disabled]{ opacity:.55; cursor:default; transform:none; }
+
+/* the little pulsing capsule that reads as "mic" without an emoji */
+.btn__mic{
+  width:.62em; height:1em;
+  border-radius:999px;
+  background:#1b1109;
+  opacity:.85;
+  flex:0 0 auto;
+}
+
+.btn--hold{
+  padding:.5em 1.1em;
+  font-size:clamp(13px, 1.5vw, 15px);
+  color:var(--c-muted);
+  background:transparent;
+  border:1px solid var(--c-line);
+}
+.btn--hold:hover{ color:var(--c-cream); border-color:rgba(247,236,225,.34); }
+.btn--hold.is-holding{
+  color:#1b1109;
+  background:var(--c-flame-hot);
+  border-color:transparent;
+}
+
+.note{
+  margin:0;
+  font-size:clamp(11px, 1.3vw, 12.5px);
+  color:rgba(247,236,225,.36);
+  text-align:center;
+}
+
+/* ============================================================
+   BREATH METER — only visible while the mic is really listening
+   ============================================================ */
+.meter{
+  position:absolute;
+  left:0; right:0;
+  bottom:calc(clamp(22px, 5vh, 54px) + env(safe-area-inset-bottom));
+  width:fit-content;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  z-index:3;
+}
+.meter__track{
+  width:clamp(150px, 26vw, 240px);
+  height:4px;
+  border-radius:999px;
+  background:rgba(247,236,225,.14);
+  overflow:hidden;
+}
+.meter__fill{
+  height:100%;
+  width:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--c-flame), var(--c-flame-hot));
+  transform:scaleX(0);
+  transform-origin:0 50%;
+  will-change:transform;
+}
+.meter__label{
+  margin:0;
+  font-size:clamp(12px, 1.4vw, 13.5px);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(247,236,225,.45);
+}
+
+/* ============================================================
+   REPLAY
+   ============================================================ */
+.replay{
+  position:absolute;
+  right:calc(clamp(16px, 3vw, 34px) + env(safe-area-inset-right));
+  bottom:calc(clamp(16px, 3vh, 34px) + env(safe-area-inset-bottom));
+  z-index:4;
+  display:inline-flex; align-items:center; gap:.5em;
+  padding:.62em 1.15em;
+  font-family:inherit;
+  font-size:clamp(12px, 1.4vw, 14px);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--c-muted);
+  background:rgba(20,13,9,.6);
+  border:1px solid var(--c-line);
+  border-radius:999px;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .6s var(--ease-out), transform .6s var(--ease-out), color .25s, border-color .25s;
+}
+.replay.is-shown{ opacity:1; transform:none; }
+.replay:hover{ color:var(--c-cream); border-color:rgba(247,236,225,.34); }
+.replay:focus-visible{ outline:2px solid var(--c-flame); outline-offset:3px; }
+
+/* ============================================================
+   SHORT VIEWPORTS — a phone held sideways
+   Height is the scarce resource, so the chrome gets out of the way and the
+   cake (which is fitted to whatever gap is left) gets the room back.
+   ============================================================ */
+@media (max-height: 540px){
+  .eyebrow{
+    top:calc(clamp(8px, 2.5vh, 18px) + env(safe-area-inset-top));
+    font-size:clamp(16px, 5vh, 24px);
+  }
+  .controls{
+    bottom:calc(clamp(8px, 2vh, 16px) + env(safe-area-inset-bottom));
+    gap:6px;
+  }
+  .btn--mic{ padding:.5em 1.1em; font-size:13px; }
+  .btn--hold{ padding:.34em .85em; font-size:12px; }
+  .note{ font-size:10px; }
+  .meter{ bottom:calc(clamp(8px, 2vh, 16px) + env(safe-area-inset-bottom)); gap:6px; }
+  .msg{ top:calc(clamp(10px, 3vh, 30px) + env(safe-area-inset-top)); }
+  .msg__sub{ margin-top:6px; }
+}
+/* landscape on a small phone: put the two buttons on one line */
+@media (max-height: 430px){
+  .controls{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:8px; }
+  .note{ flex-basis:100%; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   Everything above animates via JS/WAAPI, which forks on the same query.
+   This block covers the CSS-side transitions.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .msg__ch{ opacity:1; transform:none; }
+}
