@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You — Luxury Ticket & Receipt Dispenser</title>
+  <meta name="description" content="Realistic 3D luxury thermal ticket dispenser with authentic mechanical cutting, customizable vector badges, presets, and audio.">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Outfit, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-studio dock-right">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Ambient Light Overlay -->
+  <div class="ambient-glow"></div>
+
+  <div class="app-viewport">
+
+    <!-- ═══ SIDE FLOATING STRAIGHT-LINE DOCK (MOVED TO SIDE: 100% CLEAR CENTER FOR REELS) ═══ -->
+    <aside class="controls-dock" id="controlsDock" aria-label="Control Panel">
+      <div class="dock-pill-bar">
+        
+        <!-- Primary Print / Re-Print Action Button -->
+        <button class="primary-print-btn" id="btnPrintReceipt" title="Print / Re-Print Ticket">
+          <svg class="btn-print-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="btn-label" id="btnPrintText">Print</span>
+        </button>
+
+        <!-- Secondary Tear Action Button (Shows when printed) -->
+        <button class="secondary-tear-btn hidden" id="btnTearReceipt" title="Tear off receipt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+          </svg>
+          <span class="btn-label">Tear</span>
+        </button>
+
+        <div class="dock-divider"></div>
+
+        <!-- Preset Quick Selector (Opens cleanly sideways without covering center) -->
+        <div class="preset-selector-wrap">
+          <button class="preset-pill-btn" id="btnPresetsMenu" title="Receipt Presets (Event, Apple, Coffee, Luxury, Flight)" aria-haspopup="true" aria-expanded="false">
+            <span class="preset-badge-icon" id="presetBadgeIcon">🎟️</span>
+            <span class="preset-name-text" id="currentPresetName">Event Ticket</span>
+            <svg class="chevron-arrow-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <!-- Preset Dropdown Menu (Floats sideways off-center) -->
+          <div class="preset-dropdown hidden" id="presetDropdown">
+            <div class="dropdown-header">RECEIPT PRESETS</div>
+            <button class="preset-item active" data-preset="event">
+              <span class="preset-icon">🎟️</span>
+              <div class="preset-text">
+                <strong>Event Ticket</strong>
+                <small>$99.99 · Usman Shams</small>
+              </div>
+            </button>
+            <button class="preset-item" data-preset="apple">
+              <span class="preset-icon">🍎</span>
+              <div class="preset-text">
+                <strong>Apple Store Receipt</strong>
+                <small>$1,199.00 · Usman Shams</small>
+              </div>
+            </button>
+            <button class="preset-item" data-preset="coffee">
+              <span class="preset-icon">☕</span>
+              <div class="preset-text">
+                <strong>Artisan Coffee &amp; Bakery</strong>
+                <small>$14.50 · Usman Shams</small>
+              </div>
+            </button>
+            <button class="preset-item" data-preset="boutique">
+              <span class="preset-icon">💎</span>
+              <div class="preset-text">
+                <strong>Luxury Boutique</strong>
+                <small>$240.00 · Usman Shams</small>
+              </div>
+            </button>
+            <button class="preset-item" data-preset="flight">
+              <span class="preset-icon">✈️</span>
+              <div class="preset-text">
+                <strong>First Class Boarding</strong>
+                <small>$680.00 · Usman Shams</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <!-- Mode Buttons (Smooth / Stepper) in Vertical Line -->
+        <div class="mode-column-group" role="group" aria-label="Print Animation Mode">
+          <button class="mode-icon-btn active" id="btnModeSmooth" data-mode="smooth" title="Smooth Fluid Thermal Motion">
+            <span class="mode-dot"></span>
+            <span class="mode-text">Smooth</span>
+          </button>
+          <button class="mode-icon-btn" id="btnModeClassic" data-mode="classic" title="Mechanical Stepper Motor Pulse">
+            <span class="mode-dot"></span>
+            <span class="mode-text">Stepper</span>
+          </button>
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <!-- Video Recording Mode Toggle (Hides dock for 100% clean video recording) -->
+        <button class="icon-tool-btn" id="btnVideoMode" title="Clean Video Mode (Hides UI for Recording, Press Esc to exit)" aria-label="Video Recording Mode">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          </svg>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button class="icon-tool-btn" id="btnSoundToggle" title="Toggle Sound (Thermal Feed &amp; Cutter)" aria-label="Toggle Sound">
+          <svg class="sound-on-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg class="sound-off-svg hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="icon-tool-btn" id="btnThemeToggle" title="Toggle Theme (Studio / Dark / Pure)" aria-label="Toggle Theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- Flip Dock Side (Left <-> Right) -->
+        <button class="icon-tool-btn" id="btnToggleDockSide" title="Flip Dock to Left / Right side" aria-label="Switch Dock Side">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 7L3 12L8 17"></path>
+            <path d="M16 7L21 12L16 17"></path>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+          </svg>
+        </button>
+
+        <!-- Settings Modal Button -->
+        <button class="icon-tool-btn settings-trigger-btn" id="btnOpenSettings" title="Customize Settings &amp; Receipt" aria-label="Open Settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN PRINTER STAGE (100% UNBLOCKED & PERFECTLY CENTERED FOR INSTAGRAM REELS) ═══ -->
+    <main class="printer-stage" id="printerStage">
+
+      <!-- 3D Metallic Dispenser Machine Unit (Clean Minimal Finish - No Text) -->
+      <div class="machine-unit skin-gold" id="machineUnit">
+        
+        <!-- Top 3D Metallic Hood -->
+        <div class="machine-hood-top">
+          <div class="hood-bevel-top"></div>
+          <div class="hood-highlight"></div>
+          <div class="hood-status-led" id="hoodLed" title="Dispenser Status"></div>
+        </div>
+
+        <!-- Dark Slit Mouth where paper rolls out -->
+        <div class="machine-slot-slit">
+          <div class="slit-feed-glow" id="slitGlow"></div>
+          <div class="slit-shadow-depth"></div>
+        </div>
+
+        <!-- Cutter Blade Flash & Laser Line Effect -->
+        <div class="cutter-blade-flash" id="cutterBladeFlash">
+          <div class="blade-beam"></div>
+        </div>
+
+        <!-- Bottom Metallic Machine Lip Base -->
+        <div class="machine-hood-bottom">
+          <div class="hood-shadow"></div>
+          <div class="hood-lip-highlight"></div>
+        </div>
+
+        <!-- Paper Viewport Container (Clips paper right at the dispenser mouth) -->
+        <div class="paper-viewport" id="paperViewport">
+          
+          <!-- ═══ TICKET RECEIPT CARD ═══ -->
+          <article class="ticket-card retracted edge-rounded" id="ticketCard" title="Click to tear receipt">
+            
+            <div class="ticket-content">
+
+              <!-- 1. Header: Custom Preset Vector Icon Badge + Title -->
+              <header class="ticket-header">
+                
+                <!-- Distinct High-Contrast Vector Badge for Each Preset -->
+                <div class="status-badge-wrap" id="statusBadgeWrap">
+                  <div class="status-badge badge-event" id="statusBadge">
+                    <div class="badge-icon-inner" id="badgeIconInner">
+                      <!-- Dynamically rendered custom SVG icon with high contrast -->
+                    </div>
+                  </div>
+                </div>
+
+                <h1 class="ticket-title" id="receiptTitle">Thank you!</h1>
+                <p class="ticket-sub" id="receiptSubtitle">Your ticket has been issued<br>successfully</p>
+              </header>
+
+              <!-- 2. Perforation Divider with Side Notches -->
+              <div class="ticket-perforation">
+                <div class="notch notch-left"></div>
+                <div class="dash-line"></div>
+                <div class="notch notch-right"></div>
+              </div>
+
+              <!-- 3. Ticket Details Data -->
+              <section class="ticket-details">
+                
+                <div class="detail-row">
+                  <div class="detail-col">
+                    <span class="detail-label" id="lblTicketId">TICKET ID</span>
+                    <span class="detail-val mono" id="valTicketId">0120034399434</span>
+                  </div>
+                  <div class="detail-col align-right">
+                    <span class="detail-label" id="lblAmount">AMOUNT</span>
+                    <span class="detail-val amount-val" id="valAmount">$99.99</span>
+                  </div>
+                </div>
+
+                <div class="detail-row">
+                  <div class="detail-col">
+                    <span class="detail-label" id="lblDate">DATE &amp; TIME</span>
+                    <span class="detail-val" id="valDate">19 Aug 2026 · 19:55</span>
+                  </div>
+                  <div class="detail-col align-right" id="customFieldWrap">
+                    <span class="detail-label" id="lblCustom">STATUS</span>
+                    <span class="detail-val badge-text" id="valCustom">Confirmed</span>
+                  </div>
+                </div>
+
+                <!-- Payment Method Pill -->
+                <div class="payment-card-pill" id="paymentCardPill">
+                  <div class="card-brand-logo" id="cardBrandLogo">
+                    <div class="mastercard-logo" id="mcLogo">
+                      <div class="mc-circle mc-red"></div>
+                      <div class="mc-circle mc-yellow"></div>
+                    </div>
+                    <div class="visa-logo hidden" id="visaLogo">
+                      <span>VISA</span>
+                    </div>
+                    <div class="applepay-logo hidden" id="appleLogo">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.85c.62-.77 1.04-1.84.92-2.85-.92.04-2.02.62-2.66 1.38-.56.65-1.05 1.73-.92 2.76 1.02.08 2.05-.53 2.66-1.29z"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="payment-meta">
+                    <span class="cardholder-name" id="valCardholder">Usman Shams</span>
+                    <span class="card-dots" id="valCardNumber">•••• 8237</span>
+                  </div>
+                </div>
+
+              </section>
+
+              <!-- 4. Barcode / QR Code Section -->
+              <footer class="ticket-code-section" id="ticketCodeSection">
+                
+                <!-- Barcode View -->
+                <div class="barcode-container" id="barcodeContainer">
+                  <div class="barcode-graphic"></div>
+                  <div class="barcode-numbers mono" id="valBarcodeNum">2 &nbsp; 8937261 &nbsp; 273610</div>
+                </div>
+
+                <!-- QR Code View (Hidden by default) -->
+                <div class="qrcode-container hidden" id="qrcodeContainer">
+                  <div class="qr-box">
+                    <svg viewBox="0 0 100 100" class="qr-svg">
+                      <rect x="0" y="0" width="100" height="100" fill="transparent"/>
+                      <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="#0f172a" stroke-width="5"/>
+                      <rect x="13" y="13" width="12" height="12" rx="2" fill="#0f172a"/>
+                      <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="#0f172a" stroke-width="5"/>
+                      <rect x="75" y="13" width="12" height="12" rx="2" fill="#0f172a"/>
+                      <rect x="6" y="68" width="26" height="26" rx="4" fill="none" stroke="#0f172a" stroke-width="5"/>
+                      <rect x="13" y="75" width="12" height="12" rx="2" fill="#0f172a"/>
+                      <rect x="42" y="8" width="6" height="16" rx="1" fill="#0f172a"/>
+                      <rect x="52" y="12" width="8" height="6" rx="1" fill="#0f172a"/>
+                      <rect x="40" y="38" width="18" height="6" rx="1" fill="#0f172a"/>
+                      <rect x="66" y="42" width="12" height="6" rx="1" fill="#0f172a"/>
+                      <rect x="8" y="42" width="14" height="6" rx="1" fill="#0f172a"/>
+                      <rect x="42" y="52" width="6" height="20" rx="1" fill="#0f172a"/>
+                      <rect x="56" y="64" width="18" height="6" rx="1" fill="#0f172a"/>
+                      <rect x="66" y="76" width="10" height="16" rx="1" fill="#0f172a"/>
+                      <rect x="80" y="62" width="12" height="6" rx="1" fill="#0f172a"/>
+                      <rect x="44" y="80" width="14" height="12" rx="1" fill="#0f172a"/>
+                    </svg>
+                  </div>
+                  <span class="qr-caption mono">SCAN TO VERIFY AUTHENTICITY</span>
+                </div>
+
+              </footer>
+
+            </div>
+
+            <!-- 5. Realistic Bottom Finishing Edge -->
+            <div class="ticket-edge-bottom" id="ticketEdgeBottom"></div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Video Mode Exit Floating Hint -->
+    <div class="video-mode-exit-hint hidden" id="videoModeExitHint">
+      Clean Video Mode Active · Press <strong>Esc</strong> or tap anywhere to restore controls
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       GLASSMORPHISM SETTINGS MODAL
+       ══════════════════════════════════════════════════════════ -->
+  <div class="settings-backdrop hidden" id="settingsBackdrop">
+    <div class="settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-title-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 id="settingsModalTitle">Dispenser &amp; Ticket Settings</h2>
+            <p>Customize aesthetics, cutting finish, details, and machine finishes</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="btnCloseSettings" aria-label="Close Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Settings Tabs -->
+      <div class="settings-nav-tabs">
+        <button class="tab-btn active" data-tab="tab-design">Design &amp; Edge</button>
+        <button class="tab-btn" data-tab="tab-details">Receipt Data</button>
+        <button class="tab-btn" data-tab="tab-dispenser">Dispenser Machine</button>
+        <button class="tab-btn" data-tab="tab-physics">Physics &amp; Sound</button>
+      </div>
+
+      <!-- Tab Content 1: Design & Edge Finishing -->
+      <div class="tab-pane active" id="tab-design">
+        
+        <!-- 1. Header Icon Style -->
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>Header Verification Icon</span>
+            <small>Choose custom distinct vector badge</small>
+          </label>
+          <div class="pill-options-grid" id="badgeTypeGroup">
+            <button class="pill-option active" data-badge="event">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><line x1="12" y1="7" x2="12" y2="17" stroke-dasharray="2 2"/></svg>
+              <span>VIP Ticket</span>
+            </button>
+            <button class="pill-option" data-badge="apple">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.85c.62-.77 1.04-1.84.92-2.85-.92.04-2.02.62-2.66 1.38-.56.65-1.05 1.73-.92 2.76 1.02.08 2.05-.53 2.66-1.29z"/></svg>
+              <span>Apple Icon</span>
+            </button>
+            <button class="pill-option" data-badge="coffee">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+              <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              <span>Coffee Cup</span>
+            </button>
+            <button class="pill-option" data-badge="boutique">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12l4 6-10 13L2 9z"/></svg>
+              <span>Maison Diamond</span>
+            </button>
+            <button class="pill-option" data-badge="flight">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3.5c-.5-.5-2.5 0-4 1.5L13.5 8.5 5.3 6.7c-.6-.1-1.2.1-1.5.7l-.4.7 6.2 3.7-3.7 3.7-2.3-.5c-.4-.1-.8.1-1 .4l-.3.4 3 2.1 2.1 3 .4-.3c.3-.2.5-.6.4-1l-.5-2.3 3.7-3.7 3.7 6.2.7-.4c.6-.3.8-.9.7-1.5z"/></svg>
+              <span>Flight Jet</span>
+            </button>
+            <button class="pill-option" data-badge="checkmark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Verified Check</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Bottom Cut & Edge Finishing -->
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>Ticket Bottom Edge Finishing</span>
+            <small>Controls the realism &amp; shape of the bottom paper edge</small>
+          </label>
+          <div class="pill-options-grid" id="edgeStyleGroup">
+            <button class="pill-option active" data-edge="edge-rounded">
+              <span class="edge-preview preview-rounded"></span>
+              <span>Luxury Rounded (24px)</span>
+            </button>
+            <button class="pill-option" data-edge="edge-thermal-cut">
+              <span class="edge-preview preview-straight"></span>
+              <span>Crisp Thermal Cut</span>
+            </button>
+            <button class="pill-option" data-edge="edge-perforated">
+              <span class="edge-preview preview-perf"></span>
+              <span>Perforated Micro-Stub</span>
+            </button>
+            <button class="pill-option" data-edge="edge-serrated">
+              <span class="edge-preview preview-saw"></span>
+              <span>Serrated Blade Tear</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Code Type Section -->
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>Bottom Verification Code</span>
+            <small>Choose between 1D Barcode or 2D Vector QR Code</small>
+          </label>
+          <div class="segmented-control" id="codeTypeGroup">
+            <button class="seg-btn active" data-codetype="barcode">1D Thermal Barcode</button>
+            <button class="seg-btn" data-codetype="qrcode">2D Vector QR Code</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tab Content 2: Live Receipt Data Customizer -->
+      <div class="tab-pane" id="tab-details">
+        
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="inpTitle">Heading Title</label>
+            <input type="text" id="inpTitle" value="Thank you!" placeholder="e.g. Thank you!">
+          </div>
+          <div class="form-field">
+            <label for="inpSubtitle">Subtitle Message</label>
+            <input type="text" id="inpSubtitle" value="Your ticket has been issued successfully" placeholder="e.g. Order #8492 placed">
+          </div>
+          <div class="form-field">
+            <label for="inpTicketId">Ticket / Order ID</label>
+            <input type="text" id="inpTicketId" value="0120034399434" class="mono-input">
+          </div>
+          <div class="form-field">
+            <label for="inpAmount">Amount &amp; Currency</label>
+            <input type="text" id="inpAmount" value="$99.99">
+          </div>
+          <div class="form-field">
+            <label for="inpDate">Date &amp; Timestamp</label>
+            <input type="text" id="inpDate" value="19 Aug 2026 · 19:55">
+          </div>
+          <div class="form-field">
+            <label for="inpCardholder">Cardholder / Customer Name</label>
+            <input type="text" id="inpCardholder" value="Usman Shams">
+          </div>
+          <div class="form-field">
+            <label for="selPaymentBrand">Payment Card Brand</label>
+            <select id="selPaymentBrand">
+              <option value="mastercard" selected>Mastercard (•••• 8237)</option>
+              <option value="visa">Visa (•••• 4192)</option>
+              <option value="applepay">Apple Pay</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="inpCustomStatus">Status Tag</label>
+            <input type="text" id="inpCustomStatus" value="Confirmed">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tab Content 3: Dispenser Machine Metallic Finishes -->
+      <div class="tab-pane" id="tab-dispenser">
+        
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>Machine Metallic Finish</span>
+            <small>Select the brushed metal texture and reflections of the printer</small>
+          </label>
+          <div class="swatch-grid" id="skinSelectGroup">
+            <button class="swatch-btn active" data-skin="skin-gold">
+              <span class="swatch-circle swatch-gold"></span>
+              <span class="swatch-name">Royal Gold</span>
+            </button>
+            <button class="swatch-btn" data-skin="skin-titanium">
+              <span class="swatch-circle swatch-titanium"></span>
+              <span class="swatch-name">Space Titanium</span>
+            </button>
+            <button class="swatch-btn" data-skin="skin-noir">
+              <span class="swatch-circle swatch-noir"></span>
+              <span class="swatch-name">Stealth Noir</span>
+            </button>
+            <button class="swatch-btn" data-skin="skin-rosegold">
+              <span class="swatch-circle swatch-rosegold"></span>
+              <span class="swatch-name">Rose Gold</span>
+            </button>
+            <button class="swatch-btn" data-skin="skin-silver">
+              <span class="swatch-circle swatch-silver"></span>
+              <span class="swatch-name">Pure Chrome</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>Background Lighting Scene</span>
+            <small>Ambient backdrop gradient and glow reflections</small>
+          </label>
+          <div class="segmented-control" id="themeGroup">
+            <button class="seg-btn active" data-theme="theme-studio">Studio Soft Light</button>
+            <button class="seg-btn" data-theme="theme-dark">Midnight Dark</button>
+            <button class="seg-btn" data-theme="theme-pure">Pure White</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tab Content 4: Physics, Speed, Audio, & Confetti -->
+      <div class="tab-pane" id="tab-physics">
+        
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>Print Animation Motion</span>
+            <small>Fluid continuous rollout vs precision mechanical stepper pulse</small>
+          </label>
+          <div class="segmented-control" id="motionTypeGroup">
+            <button class="seg-btn active" data-motion="smooth">Smooth Fluid (60fps)</button>
+            <button class="seg-btn" data-motion="classic">Mechanical Stepper</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>Dispense Speed</span>
+            <small>Control how fast the receipt is fed and cut</small>
+          </label>
+          <div class="segmented-control" id="speedGroup">
+            <button class="seg-btn" data-speed="fast">Fast (1.4s)</button>
+            <button class="seg-btn active" data-speed="normal">Realistic (2.5s)</button>
+            <button class="seg-btn" data-speed="slow">Cinematic Slow (4.0s)</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>Celebratory Confetti Style</span>
+            <small>Burst particles triggered upon clean cut</small>
+          </label>
+          <div class="segmented-control" id="confettiStyleGroup">
+            <button class="seg-btn active" data-confetti="multi">Multi-color Festival</button>
+            <button class="seg-btn" data-confetti="gold">Gold Luxury Flakes</button>
+            <button class="seg-btn" data-confetti="none">None (Subtle)</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnResetDefaults">Reset to Default</button>
+        <button class="btn-primary" id="btnApplySettings">Apply &amp; Re-Print</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

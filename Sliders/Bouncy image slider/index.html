@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Premium Image Accordion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="experience">
+
+        <div class="heading">
+            <span class="eyebrow">VISUAL GALLERY</span>
+            <h1>Nature in <span>Motion.</span></h1>
+            <p>Explore the collection by selecting an image.</p>
+        </div>
+
+
+        <fieldset class="gallery" aria-label="Image gallery">
+
+            <label
+                class="panel"
+                style="--image: url('https://images.pexels.com/photos/807598/pexels-photo-807598.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')"
+            >
+                <input
+                    type="radio"
+                    name="images"
+                    value="Fiddle Leaf"
+                >
+
+                <div class="panel-content">
+                    <span class="number">01</span>
+
+                    <div class="info">
+                        <span class="tag">BOTANICAL</span>
+                        <h2>Fiddle Leaf</h2>
+                        <p>A quiet moment surrounded by natural beauty.</p>
+                    </div>
+
+                    <span class="expand">↗</span>
+                </div>
+            </label>
+
+
+            <label
+                class="panel"
+                style="--image: url('https://images.pexels.com/photos/1444620/pexels-photo-1444620.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')"
+            >
+                <input
+                    type="radio"
+                    name="images"
+                    value="Pink Princess"
+                >
+
+                <div class="panel-content">
+                    <span class="number">02</span>
+
+                    <div class="info">
+                        <span class="tag">BOTANICAL</span>
+                        <h2>Pink Princess</h2>
+                        <p>Soft colors, organic shapes and effortless elegance.</p>
+                    </div>
+
+                    <span class="expand">↗</span>
+                </div>
+            </label>
+
+
+            <label
+                class="panel"
+                style="--image: url('https://images.pexels.com/photos/1819713/pexels-photo-1819713.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')"
+            >
+                <input
+                    type="radio"
+                    name="images"
+                    value="Monstera"
+                    checked
+                >
+
+                <div class="panel-content">
+                    <span class="number">03</span>
+
+                    <div class="info">
+                        <span class="tag">FEATURED</span>
+                        <h2>Monstera</h2>
+                        <p>A bold centerpiece with a beautifully tropical character.</p>
+                    </div>
+
+                    <span class="expand">↗</span>
+                </div>
+            </label>
+
+
+            <label
+                class="panel"
+                style="--image: url('https://images.pexels.com/photos/1680255/pexels-photo-1680255.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')"
+            >
+                <input
+                    type="radio"
+                    name="images"
+                    value="Pothos"
+                >
+
+                <div class="panel-content">
+                    <span class="number">04</span>
+
+                    <div class="info">
+                        <span class="tag">BOTANICAL</span>
+                        <h2>Pothos</h2>
+                        <p>Simple, graceful and naturally refreshing.</p>
+                    </div>
+
+                    <span class="expand">↗</span>
+                </div>
+            </label>
+
+
+            <label
+                class="panel"
+                style="--image: url('https://images.pexels.com/photos/1089455/pexels-photo-1089455.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')"
+            >
+                <input
+                    type="radio"
+                    name="images"
+                    value="Rubber Tree"
+                >
+
+                <div class="panel-content">
+                    <span class="number">05</span>
+
+                    <div class="info">
+                        <span class="tag">BOTANICAL</span>
+                        <h2>Rubber Tree</h2>
+                        <p>Strong silhouettes with a calm, modern aesthetic.</p>
+                    </div>
+
+                    <span class="expand">↗</span>
+                </div>
+            </label>
+
+        </fieldset>
+
+    </main>
+
+</body>
+
+</html>

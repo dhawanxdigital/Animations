@@ -1,0 +1,835 @@
+/* =========================================================
+   PREMIUM IMAGE ACCORDION
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+    --bg: #050505;
+    --text: #ffffff;
+    --muted: rgba(255, 255, 255, .62);
+
+    --border: rgba(255, 255, 255, .14);
+
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+html {
+    min-height: 100%;
+    background: var(--bg);
+}
+
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 24px;
+
+    overflow-x: hidden;
+
+    font-family: "Inter", sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 50% -20%,
+            rgba(255,255,255,.10),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(94,106,210,.10),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #030303,
+            #090909 50%,
+            #040404
+        );
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+
+/* =========================================================
+   AMBIENT GRID
+========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: .13;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 70px 70px;
+
+    mask-image:
+        radial-gradient(
+            circle at center,
+            black,
+            transparent 75%
+        );
+
+    -webkit-mask-image:
+        radial-gradient(
+            circle at center,
+            black,
+            transparent 75%
+        );
+}
+
+
+/* =========================================================
+   EXPERIENCE
+========================================================= */
+
+.experience {
+    position: relative;
+    z-index: 2;
+
+    width: min(1280px, 100%);
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.heading {
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 10px;
+
+    color: rgba(255,255,255,.52);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+
+.eyebrow::before {
+    content: "";
+
+    width: 20px;
+    height: 1px;
+
+    background: rgba(255,255,255,.5);
+}
+
+
+.heading h1 {
+    font-size: clamp(28px, 4vw, 48px);
+
+    line-height: 1;
+
+    letter-spacing: -2px;
+
+    font-weight: 800;
+}
+
+
+.heading h1 span {
+    color: rgba(255,255,255,.42);
+}
+
+
+.heading p {
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   GALLERY
+========================================================= */
+
+.gallery {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        var(--c1, 1fr)
+        var(--c2, 1fr)
+        var(--c3, 1fr)
+        var(--c4, 1fr)
+        var(--c5, 1fr);
+
+    grid-template-rows: 58vh;
+
+    gap: 10px;
+
+    padding: 0;
+
+    border: 0;
+
+    perspective: 1200px;
+
+    transition:
+        grid-template-columns
+        1.2s var(--ease);
+}
+
+
+/* =========================================================
+   SELECTED STATES
+========================================================= */
+
+.gallery:has(
+    .panel:nth-child(1) input:checked
+) {
+    --c1: 5fr;
+    --c2: 2fr;
+    --c3: 1fr;
+    --c4: 1fr;
+    --c5: 1fr;
+}
+
+
+.gallery:has(
+    .panel:nth-child(2) input:checked
+) {
+    --c1: 1.5fr;
+    --c2: 5fr;
+    --c3: 1.5fr;
+    --c4: 1fr;
+    --c5: 1fr;
+}
+
+
+.gallery:has(
+    .panel:nth-child(3) input:checked
+) {
+    --c1: 1fr;
+    --c2: 1.5fr;
+    --c3: 5fr;
+    --c4: 1.5fr;
+    --c5: 1fr;
+}
+
+
+.gallery:has(
+    .panel:nth-child(4) input:checked
+) {
+    --c1: 1fr;
+    --c2: 1fr;
+    --c3: 1.5fr;
+    --c4: 5fr;
+    --c5: 1.5fr;
+}
+
+
+.gallery:has(
+    .panel:nth-child(5) input:checked
+) {
+    --c1: 1fr;
+    --c2: 1fr;
+    --c3: 1fr;
+    --c4: 2fr;
+    --c5: 5fr;
+}
+
+
+/* =========================================================
+   PANEL
+========================================================= */
+
+.panel {
+    position: relative;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    isolation: isolate;
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    background:
+        #111;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.45);
+
+    transform:
+        translateZ(0);
+
+    transition:
+        border-color .5s ease,
+        box-shadow .7s var(--ease),
+        transform .7s var(--ease);
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.panel::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    background-image:
+        var(--image);
+
+    background-position: center;
+    background-size: cover;
+
+    transform:
+        scale(1.04);
+
+    filter:
+        saturate(.88)
+        contrast(1.04);
+
+    transition:
+        transform 1.2s var(--ease),
+        filter .8s ease;
+}
+
+
+/* =========================================================
+   DARK GRADIENT
+========================================================= */
+
+.panel::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,.02) 20%,
+            rgba(0,0,0,.08) 45%,
+            rgba(0,0,0,.76) 100%
+        );
+
+    transition:
+        background .6s ease;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.panel:hover {
+    border-color:
+        rgba(255,255,255,.25);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.65);
+}
+
+
+.panel:hover::before {
+    transform:
+        scale(1.09);
+
+    filter:
+        saturate(1.08)
+        contrast(1.05);
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.panel input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.panel-content {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 18px;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.number {
+    align-self: flex-start;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(255,255,255,.18);
+
+    border-radius: 50%;
+
+    background:
+        rgba(0,0,0,.18);
+
+    backdrop-filter:
+        blur(10px);
+
+    color:
+        rgba(255,255,255,.85);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    transition:
+        transform .6s var(--spring),
+        background .4s ease;
+}
+
+
+.panel:hover .number {
+    transform:
+        translateY(-3px)
+        rotate(8deg);
+
+    background:
+        rgba(255,255,255,.13);
+}
+
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.info {
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    transition:
+        opacity .5s ease,
+        transform .7s var(--ease);
+}
+
+
+.panel:has(input:checked) .info {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   TAG
+========================================================= */
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 9px;
+
+    color:
+        rgba(255,255,255,.65);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.tag::before {
+    content: "";
+
+    width: 18px;
+    height: 1px;
+
+    background: white;
+
+    opacity: .7;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.info h2 {
+    font-size: clamp(24px, 3vw, 38px);
+
+    line-height: .95;
+
+    letter-spacing: -1.5px;
+
+    font-weight: 800;
+
+    text-shadow:
+        0 5px 25px rgba(0,0,0,.6);
+}
+
+
+.info p {
+    max-width: 300px;
+
+    margin-top: 9px;
+
+    color:
+        rgba(255,255,255,.68);
+
+    font-size: 10px;
+
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   EXPAND ICON
+========================================================= */
+
+.expand {
+    position: absolute;
+
+    right: 18px;
+    bottom: 18px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(255,255,255,.18);
+
+    border-radius: 50%;
+
+    background:
+        rgba(0,0,0,.2);
+
+    backdrop-filter:
+        blur(10px);
+
+    font-size: 14px;
+
+    opacity: 0;
+
+    transform:
+        scale(.7)
+        rotate(-25deg);
+
+    transition:
+        opacity .45s ease .1s,
+        transform .6s var(--spring),
+        background .3s ease;
+}
+
+
+.panel:has(input:checked) .expand {
+    opacity: 1;
+
+    transform:
+        scale(1)
+        rotate(0);
+}
+
+
+.panel:hover .expand {
+    background:
+        rgba(255,255,255,.14);
+}
+
+
+/* =========================================================
+   ACTIVE PANEL
+========================================================= */
+
+.panel:has(input:checked) {
+    border-color:
+        rgba(255,255,255,.3);
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.7),
+        0 0 35px rgba(255,255,255,.04);
+}
+
+
+.panel:has(input:checked)::before {
+    transform:
+        scale(1.06);
+
+    filter:
+        saturate(1.08)
+        contrast(1.05);
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.panel:has(input:focus-visible) {
+    outline:
+        2px solid
+        rgba(255,255,255,.8);
+
+    outline-offset:
+        4px;
+}
+
+
+/* =========================================================
+   SHINE
+========================================================= */
+
+.panel::marker {
+    display: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 30px 18px;
+    }
+
+    .heading {
+        margin-bottom: 20px;
+    }
+
+    .gallery {
+        grid-template-rows: 55vh;
+        gap: 8px;
+    }
+
+    .info p {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    body {
+        align-items: flex-start;
+
+        padding:
+            35px 14px;
+    }
+
+    .experience {
+        margin-top: 20px;
+    }
+
+    .heading h1 {
+        font-size: 32px;
+    }
+
+    .heading p {
+        font-size: 11px;
+    }
+
+    .gallery {
+
+        grid-template-columns: 1fr;
+
+        grid-template-rows:
+            repeat(5, 110px);
+
+        gap: 8px;
+
+        transition:
+            grid-template-rows
+            1s var(--ease);
+    }
+
+
+    .gallery:has(
+        .panel:nth-child(1) input:checked
+    ) {
+        grid-template-columns: 1fr;
+        grid-template-rows:
+            330px repeat(4, 75px);
+    }
+
+
+    .gallery:has(
+        .panel:nth-child(2) input:checked
+    ) {
+        grid-template-columns: 1fr;
+        grid-template-rows:
+            75px 330px repeat(3, 75px);
+    }
+
+
+    .gallery:has(
+        .panel:nth-child(3) input:checked
+    ) {
+        grid-template-columns: 1fr;
+        grid-template-rows:
+            75px 75px 330px 75px 75px;
+    }
+
+
+    .gallery:has(
+        .panel:nth-child(4) input:checked
+    ) {
+        grid-template-columns: 1fr;
+        grid-template-rows:
+            75px 75px 75px 330px 75px;
+    }
+
+
+    .gallery:has(
+        .panel:nth-child(5) input:checked
+    ) {
+        grid-template-columns: 1fr;
+        grid-template-rows:
+            repeat(4, 75px) 330px;
+    }
+
+
+    .panel {
+        border-radius: 16px;
+    }
+
+
+    .panel-content {
+        padding: 14px;
+    }
+
+
+    .number {
+        width: 30px;
+        height: 30px;
+
+        font-size: 8px;
+    }
+
+
+    .info h2 {
+        font-size: 27px;
+    }
+
+
+    .info p {
+        display: block;
+
+        max-width: 260px;
+
+        font-size: 9px;
+    }
+
+
+    .expand {
+        width: 32px;
+        height: 32px;
+
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

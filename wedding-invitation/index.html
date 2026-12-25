@@ -1,0 +1,1325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- =====================================
+         01. BASIC DOCUMENT CONFIGURATION
+    ====================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#401A2D">
+
+    <meta name="description"
+        content="A beautiful interactive wedding invitation for Sophia and Daniel. Join us to celebrate love, happiness and forever memories.">
+
+    <title>Sophia & Daniel | Wedding Invitation</title>
+
+
+    <!-- =====================================
+         02. GOOGLE FONTS
+    ====================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+
+    <!-- =====================================
+         03. STYLESHEET
+    ====================================== -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+    <main>
+
+        <!-- =====================================
+             01. INTRO / ENVELOPE SECTION
+        ====================================== -->
+
+        <section class="intro-section" id="intro" aria-label="Wedding invitation cover">
+            <div class="intro-content">
+
+                <p class="intro-subtitle">SEALED WITH LOVE</p>
+
+                <h1 class="intro-title">A Special Invitation Awaits</h1>
+
+                <div class="envelope-wrapper" aria-label="Wedding invitation envelope and card">
+                    <div
+                        class="envelope"
+                        id="weddingEnvelope"
+                        aria-label="Sealed burgundy wedding invitation envelope">
+
+                        <div class="envelope-art" aria-hidden="true">
+                            <img
+                                src="assets/images/wedding-envelope.png"
+                                alt=""
+                                class="envelope-art-image"
+                                draggable="false">
+                        </div>
+
+                        <div
+                            class="invitation-letter"
+                            id="invitationCard"
+                            role="group"
+                            aria-label="Sophia and Daniel wedding invitation card">
+
+                            <img
+                                class="invitation-card-art"
+                                src="assets/images/wedding-card-artwork.png"
+                                alt=""
+                                aria-hidden="true"
+                                draggable="false">
+
+                            <div class="card-inner">
+                                <p class="card-overline">YOU ARE CORDIALLY INVITED</p>
+                                <p class="letter-heading">TO CELEBRATE THE WEDDING OF</p>
+
+                                <h2 class="letter-names">
+                                    Sophia <span>&amp;</span> Daniel
+                                </h2>
+
+                                <div class="card-divider"><span>♥</span></div>
+
+                                <p class="letter-message">
+                                    Together with our families, we invite you
+                                    to share in the joy of our special day.
+                                </p>
+
+                                <p class="card-date">12 DECEMBER 2026</p>
+                                <p class="card-bottom-text">OUR FOREVER BEGINS HERE</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="open-invitation-btn"
+                        id="openInvitationBtn"
+                        aria-controls="weddingInvitation"
+                        aria-expanded="false">
+
+                        <span class="button-main-text">TAP TO UNSEAL</span>
+                        <span class="heart-icon" aria-hidden="true">♥</span>
+                    </button>
+                </div>
+
+                <p class="intro-footer">
+                    An interactive invitation made with love, just for you.
+                </p>
+
+                <p class="intro-bottom-note">
+                    SOPHIA &amp; DANIEL — WEDDING CELEBRATION
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             02. MAIN WEDDING INVITATION
+        ====================================== -->
+
+        <section
+            class="wedding-invitation"
+            id="weddingInvitation"
+            aria-label="Sophia and Daniel wedding invitation"
+            hidden>
+
+
+            <!-- Background decoration -->
+
+            <div class="background-decoration"></div>
+
+
+            <!-- =====================================
+                 03. WELCOME SECTION
+            ====================================== -->
+
+            <section
+                class="welcome-section"
+                id="welcome">
+
+
+                <div class="welcome-decoration">
+                    ✦
+                </div>
+
+
+                <p class="section-overline">
+                    TOGETHER WITH OUR FAMILIES
+                </p>
+
+
+                <h1 class="welcome-title">
+                    You're Invited!
+                </h1>
+
+
+                <p class="welcome-description">
+                    With hearts full of love and happiness,
+                    we invite you to join us as we begin
+                    our beautiful journey together.
+                </p>
+
+
+                <div class="couple-names">
+
+                    <h2>
+                        Sophia
+                        <span>&</span>
+                        Daniel
+                    </h2>
+
+                </div>
+
+
+                <p class="wedding-date">
+                    DECEMBER 12, 2026
+                </p>
+
+
+                <!-- Main couple photograph -->
+
+                <div class="welcome-image">
+
+                    <img
+                        src="assets/images/couple-main.jfif"
+                        alt="Sophia and Daniel together"
+                        loading="eager">
+
+                </div>
+
+
+                <p class="welcome-quote">
+                    Two hearts, one love,
+                    and a lifetime of togetherness.
+                </p>
+
+
+                <div class="welcome-bottom-decoration">
+                    ❀
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 04. COUPLE INTRODUCTION
+            ====================================== -->
+
+            <section
+                class="couple-section"
+                id="couple">
+
+
+                <div class="section-heading">
+
+                    <p class="section-overline">
+                        TWO SOULS, ONE JOURNEY
+                    </p>
+
+                    <h2>
+                        The Happy Couple
+                    </h2>
+
+                    <p>
+                        Two beautiful stories coming together
+                        to create one unforgettable journey.
+                    </p>
+
+                </div>
+
+
+                <div class="couple-container">
+
+
+                    <!-- BRIDE -->
+
+                    <article class="person-card bride-card">
+
+                        <div class="person-image">
+
+                            <img
+                                src="assets/images/bride.jfif"
+                                alt="Bride Sophia"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <h3>
+                            Sophia
+                        </h3>
+
+
+                        <p class="person-role">
+                            THE BRIDE
+                        </p>
+
+
+                        <div class="person-divider">
+                            ✦
+                        </div>
+
+
+                        <p class="person-description">
+                            A beautiful soul who makes
+                            every moment brighter.
+                        </p>
+
+                    </article>
+
+
+
+                    <!-- COUPLE HEART -->
+
+                    <div class="couple-heart">
+                        ♥
+                    </div>
+
+
+
+                    <!-- GROOM -->
+
+                    <article class="person-card groom-card">
+
+                        <div class="person-image">
+
+                            <img
+                                src="assets/images/groom.jfif"
+                                alt="Groom Daniel"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <h3>
+                            Daniel
+                        </h3>
+
+
+                        <p class="person-role">
+                            THE GROOM
+                        </p>
+
+
+                        <div class="person-divider">
+                            ✦
+                        </div>
+
+
+                        <p class="person-description">
+                            The one who makes every
+                            ordinary day extraordinary.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 05. WEDDING COUNTDOWN
+            ====================================== -->
+
+            <section
+                class="countdown-section"
+                id="countdown">
+
+
+                <p class="section-overline">
+                    COUNTING EVERY MOMENT
+                </p>
+
+
+                <h2>
+                    Our Next Chapter Begins In
+                </h2>
+
+
+                <p class="countdown-description">
+                    Every second brings us closer
+                    to our special day.
+                </p>
+
+
+                <div class="countdown-container">
+
+
+                    <div class="countdown-item">
+
+                        <span id="days">
+                            00
+                        </span>
+
+                        <p>DAYS</p>
+
+                    </div>
+
+
+                    <div class="countdown-item">
+
+                        <span id="hours">
+                            00
+                        </span>
+
+                        <p>HOURS</p>
+
+                    </div>
+
+
+                    <div class="countdown-item">
+
+                        <span id="minutes">
+                            00
+                        </span>
+
+                        <p>MINUTES</p>
+
+                    </div>
+
+
+                    <div class="countdown-item">
+
+                        <span id="seconds">
+                            00
+                        </span>
+
+                        <p>SECONDS</p>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 06. WEDDING EVENTS
+            ====================================== -->
+
+            <section
+                class="events-section"
+                id="events">
+
+
+                <div class="section-heading">
+
+                    <p class="section-overline">
+                        JOIN OUR CELEBRATIONS
+                    </p>
+
+
+                    <h2>
+                        Wedding Celebrations
+                    </h2>
+
+
+                    <p>
+                        A beautiful celebration of love,
+                        laughter and forever memories.
+                    </p>
+
+                </div>
+
+
+
+                <div class="events-container">
+
+
+                    <!-- HALDI CEREMONY -->
+
+                    <article class="event-card haldi-card">
+
+
+                        <div class="event-image">
+
+                            <img
+                                src="assets/images/haldi.jfif"
+                                alt="Haldi ceremony with beautiful marigold decorations"
+                                loading="lazy">
+
+                            <span class="event-category">
+                                PRE-WEDDING
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="event-content">
+
+
+                            <span class="event-icon">
+                                ☀
+                            </span>
+
+
+                            <h3>
+                                Haldi Ceremony
+                            </h3>
+
+
+                            <div class="event-date-badge">
+
+                                <span>10</span>
+
+                                <div>
+                                    <strong>DECEMBER</strong>
+                                    <small>2026</small>
+                                </div>
+
+                            </div>
+
+
+                            <p class="event-time">
+                                11:00 AM onwards
+                            </p>
+
+
+                            <p class="event-description">
+                                Let the celebrations begin
+                                with colours, laughter and love.
+                            </p>
+
+
+                            <div class="event-divider">
+                                ✦
+                            </div>
+
+
+                            <p class="event-location">
+                                <span>⌖</span>
+                                Family Residence
+                            </p>
+
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- MEHENDI CEREMONY -->
+
+                    <article class="event-card mehendi-card">
+
+
+                        <div class="event-image">
+
+                            <img
+                                src="assets/images/mehndi.jfif"
+                                alt="Beautiful Mehendi ceremony decorations"
+                                loading="lazy">
+
+                            <span class="event-category">
+                                PRE-WEDDING
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="event-content">
+
+
+                            <span class="event-icon">
+                                ✿
+                            </span>
+
+
+                            <h3>
+                                Mehendi Ceremony
+                            </h3>
+
+
+                            <div class="event-date-badge">
+
+                                <span>10</span>
+
+                                <div>
+                                    <strong>DECEMBER</strong>
+                                    <small>2026</small>
+                                </div>
+
+                            </div>
+
+
+                            <p class="event-time">
+                                06:00 PM onwards
+                            </p>
+
+
+                            <p class="event-description">
+                                An evening filled with music,
+                                dance and beautiful memories.
+                            </p>
+
+
+                            <div class="event-divider">
+                                ✦
+                            </div>
+
+
+                            <p class="event-location">
+                                <span>⌖</span>
+                                Grand Celebration Hall
+                            </p>
+
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- WEDDING CEREMONY -->
+
+                    <article class="event-card wedding-event-card featured-event">
+
+
+                        <div class="event-image">
+
+                            <img
+                                src="assets/images/wedding.jfif"
+                                alt="Traditional Indian wedding mandap"
+                                loading="lazy">
+
+                            <span class="event-category">
+                                THE BIG DAY
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="event-content">
+
+
+                            <span class="event-icon">
+                                ♥
+                            </span>
+
+
+                            <h3>
+                                The Wedding
+                            </h3>
+
+
+                            <div class="event-date-badge">
+
+                                <span>12</span>
+
+                                <div>
+                                    <strong>DECEMBER</strong>
+                                    <small>2026</small>
+                                </div>
+
+                            </div>
+
+
+                            <p class="event-time">
+                                07:00 PM onwards
+                            </p>
+
+
+                            <p class="event-description">
+                                Witness the beginning of
+                                our forever journey.
+                            </p>
+
+
+                            <div class="event-divider">
+                                ✦
+                            </div>
+
+
+                            <p class="event-location">
+                                <span>⌖</span>
+                                The Grand Palace
+                            </p>
+
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- WEDDING RECEPTION -->
+
+                    <article class="event-card reception-card">
+
+
+                        <div class="event-image">
+
+                            <img
+                                src="assets/images/reception.jfif"
+                                alt="Elegant wedding reception venue"
+                                loading="lazy">
+
+                            <span class="event-category">
+                                CELEBRATION
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="event-content">
+
+
+                            <span class="event-icon">
+                                ✨
+                            </span>
+
+
+                            <h3>
+                                Wedding Reception
+                            </h3>
+
+
+                            <div class="event-date-badge">
+
+                                <span>13</span>
+
+                                <div>
+                                    <strong>DECEMBER</strong>
+                                    <small>2026</small>
+                                </div>
+
+                            </div>
+
+
+                            <p class="event-time">
+                                08:00 PM onwards
+                            </p>
+
+
+                            <p class="event-description">
+                                Celebrate our happiness with
+                                an unforgettable evening.
+                            </p>
+
+
+                            <div class="event-divider">
+                                ✦
+                            </div>
+
+
+                            <p class="event-location">
+                                <span>⌖</span>
+                                The Grand Palace
+                            </p>
+
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 07. COUPLE PHOTO GALLERY
+            ====================================== -->
+
+            <section
+                class="gallery-section"
+                id="gallery">
+
+
+                <div class="section-heading">
+
+                    <p class="section-overline">
+                        MOMENTS TO REMEMBER
+                    </p>
+
+
+                    <h2>
+                        Our Beautiful Memories
+                    </h2>
+
+
+                    <p>
+                        A little glimpse into our
+                        journey of love and happiness.
+                    </p>
+
+                </div>
+
+
+
+                <div class="gallery-container">
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="assets/images/gallery-1.jfif"
+                            alt="Sophia and Daniel memory one"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="assets/images/gallery-2.jfif"
+                            alt="Sophia and Daniel memory two"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="assets/images/gallery-3.jfif"
+                            alt="Sophia and Daniel memory three"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="assets/images/gallery-4.jfif"
+                            alt="Sophia and Daniel memory four"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="assets/images/gallery-5.jfif"
+                            alt="Sophia and Daniel memory five"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="assets/images/gallery-6.jfif"
+                            alt="Sophia and Daniel memory six"
+                            loading="lazy">
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 08. WEDDING VENUE
+            ====================================== -->
+
+            <section
+                class="venue-section"
+                id="venue">
+
+
+                <div class="section-heading">
+
+                    <p class="section-overline">
+                        WE CAN'T WAIT TO SEE YOU
+                    </p>
+
+
+                    <h2>
+                        Find Our Venue
+                    </h2>
+
+
+                    <p>
+                        Join us at the place where
+                        our forever journey begins.
+                    </p>
+
+                </div>
+
+
+
+                <div class="venue-container">
+
+
+                    <!-- Venue Photograph -->
+
+                    <div class="venue-image">
+
+                        <img
+                            src="assets/images/wedding-venue.jfif"
+                            alt="Wedding celebration venue"
+                            loading="lazy">
+
+                    </div>
+
+
+
+                    <!-- Venue Information -->
+
+                    <div class="venue-details">
+
+
+                        <p class="venue-overline">
+                            OUR WEDDING DESTINATION
+                        </p>
+
+
+                        <h3>
+                            The Grand Wedding Palace
+                        </h3>
+
+
+                        <p class="venue-address">
+                            Main Road, Your City,
+                            Your State, India
+                        </p>
+
+
+                        <p class="venue-date">
+                            December 12, 2026
+                        </p>
+
+
+                        <p class="venue-time">
+                            07:00 PM onwards
+                        </p>
+
+
+
+                        <!-- GOOGLE MAP -->
+
+                        <div class="map-container">
+
+                            <iframe
+                                src="https://www.google.com/maps?q=India&output=embed"
+                                title="Wedding venue location on Google Maps"
+                                width="100%"
+                                height="350"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen>
+                            </iframe>
+
+                        </div>
+
+
+
+                        <!-- GET DIRECTIONS -->
+
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=India"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="directions-btn">
+
+                            <span>⌖</span>
+                            GET DIRECTIONS
+
+                        </a>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 09. RSVP SECTION
+            ====================================== -->
+
+            <section
+                class="rsvp-section"
+                id="rsvp">
+
+
+                <p class="section-overline">
+                    KINDLY RESPOND
+                </p>
+
+
+                <h2>
+                    Will You Join Us?
+                </h2>
+
+
+                <p class="rsvp-description">
+                    Your presence would mean the world
+                    to us. Please let us know if
+                    you can celebrate with us.
+                </p>
+
+
+
+                <!-- RSVP FORM -->
+
+                <form
+                    class="rsvp-form"
+                    id="rsvpForm">
+
+
+                    <!-- Guest Name -->
+
+                    <div class="form-group">
+
+                        <label for="guestName">
+                            Your Full Name
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="guestName"
+                            name="guestName"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                            maxlength="100"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- Guest Email -->
+
+                    <div class="form-group">
+
+                        <label for="guestEmail">
+                            Email Address
+                        </label>
+
+
+                        <input
+                            type="email"
+                            id="guestEmail"
+                            name="guestEmail"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            maxlength="254">
+
+                    </div>
+
+
+
+                    <!-- Guest Count -->
+
+                    <div class="form-group">
+
+                        <label for="guestCount">
+                            Number of Guests
+                        </label>
+
+
+                        <select
+                            id="guestCount"
+                            name="guestCount"
+                            required>
+
+
+                            <option value="">
+                                Select number of guests
+                            </option>
+
+
+                            <option value="1">
+                                1 Guest
+                            </option>
+
+
+                            <option value="2">
+                                2 Guests
+                            </option>
+
+
+                            <option value="3">
+                                3 Guests
+                            </option>
+
+
+                            <option value="4">
+                                4 Guests
+                            </option>
+
+
+                            <option value="5">
+                                5 Guests
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- Attendance -->
+
+                    <fieldset class="attendance-options">
+
+                        <legend>
+                            Will you be attending?
+                        </legend>
+
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="attendance"
+                                value="yes"
+                                required>
+
+                            <span>
+                                Joyfully Accept
+                            </span>
+
+                        </label>
+
+
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="attendance"
+                                value="no">
+
+                            <span>
+                                Regretfully Decline
+                            </span>
+
+                        </label>
+
+
+                    </fieldset>
+
+
+
+                    <!-- Guest Wishes -->
+
+                    <div class="form-group">
+
+                        <label for="guestMessage">
+                            Send Us Your Wishes
+                        </label>
+
+
+                        <textarea
+                            id="guestMessage"
+                            name="guestMessage"
+                            rows="4"
+                            maxlength="1000"
+                            placeholder="Write your blessings here..."></textarea>
+
+                    </div>
+
+
+
+                    <!-- Submit -->
+
+                    <button
+                        type="submit"
+                        class="rsvp-submit-btn">
+
+                        SEND RESPONSE ♥ 
+
+                    </button>
+
+
+
+                    <!-- RSVP Confirmation -->
+
+                    <p
+                        id="rsvpConfirmation"
+                        class="rsvp-confirmation"
+                        role="status"
+                        aria-live="polite">
+
+                    </p>
+
+
+                </form>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 10. FINAL WEDDING FOOTER
+            ====================================== -->
+
+            <footer class="wedding-footer">
+
+
+                <p class="section-overline">
+                    WITH LOVE AND GRATITUDE
+                </p>
+
+
+                <div class="footer-decoration">
+                    ✦
+                </div>
+
+
+                <h2>
+                    We Hope To See You!
+                </h2>
+
+
+                <p>
+                    Your presence will make
+                    our celebration even more special.
+                </p>
+
+
+                <div class="footer-couple-names">
+                    Sophia & Daniel
+                </div>
+
+
+                <p class="footer-date">
+                    DECEMBER 12, 2026
+                </p>
+
+
+                <div class="footer-divider">
+                    ♥
+                </div>
+
+
+                <p class="footer-credit">
+                    MADE WITH LOVE
+                </p>
+
+
+            </footer>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================
+         11. BACKGROUND WEDDING MUSIC
+    ====================================== -->
+
+    <audio
+        id="weddingMusic"
+        src="assets/music/wedding-song.mp3"
+        preload="none"
+        loop>
+    </audio>
+
+
+
+    <!-- =====================================
+         12. FLOATING MUSIC PLAYER
+    ====================================== -->
+
+    <div
+        class="music-player"
+        id="musicPlayer"
+        hidden>
+
+
+        <button
+            type="button"
+            id="musicToggle"
+            aria-label="Pause wedding music">
+
+            <span class="music-icon">
+                ♫
+            </span>
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         13. PHOTO GALLERY LIGHTBOX
+    ====================================== -->
+
+    <div
+        class="gallery-lightbox"
+        id="galleryLightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Wedding photo viewer"
+        hidden>
+
+
+        <button
+            type="button"
+            class="lightbox-close"
+            id="lightboxClose"
+            aria-label="Close photo viewer">
+
+            &times;
+
+        </button>
+
+
+
+        <img
+            src=""
+            alt=""
+            id="lightboxImage">
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         14. JAVASCRIPT
+    ====================================== -->
+
+    <script src="js/main.js" defer></script>
+
+
+</body>
+
+</html>
