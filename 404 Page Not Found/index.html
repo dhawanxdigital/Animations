@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="404 — The page you're looking for could not be found."
+  >
+
+  <meta name="theme-color" content="#ffffff">
+
+  <title>404 — Page Not Found</title>
+
+  <!-- Font -->
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <!-- Background decorations -->
+  <div class="bg-decoration bg-decoration--one"></div>
+  <div class="bg-decoration bg-decoration--two"></div>
+
+  <div class="page_404">
+
+    <!-- Decorative particles -->
+    <div class="particles" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="container">
+
+      <div class="error_wrapper">
+
+        <!-- Status -->
+        <div class="error_badge">
+          <span class="badge_dot"></span>
+          <span>ERROR 404</span>
+        </div>
+
+        <!-- Existing animation -->
+        <div class="four_zero_four_bg">
+
+          <div class="four_zero_four_overlay"></div>
+
+          <!-- Keep the original 404 -->
+          <h1 class="text-center">404</h1>
+
+        </div>
+
+        <!-- Content -->
+        <div class="contant_box_404">
+
+          <div class="mini_line"></div>
+
+          <h2>
+            Looks like you're
+            <span>lost.</span>
+          </h2>
+
+          <p>
+            The page you're looking for isn't available,
+            may have been moved, or simply doesn't exist.
+          </p>
+
+          <div class="actions">
+
+            <a href="/" class="link_404">
+
+              <span class="home_icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V10.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9 21V14H15V21"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+
+              <span>Go to Home</span>
+
+              <span class="arrow">→</span>
+
+            </a>
+
+            <button
+              class="back_button"
+              id="backButton"
+              type="button"
+            >
+              Go Back
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="error_footer">
+
+          <span>PAGE_NOT_FOUND</span>
+
+          <span class="footer_separator"></span>
+
+          <span id="clock">00:00:00</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="./script.js"></script>
+
+</body>
+</html>

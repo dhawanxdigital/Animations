@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Neon Calculator</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Ambient background -->
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <main class="calculator-wrapper">
+
+        <div class="calculator">
+
+            <!-- Header -->
+            <div class="calculator-header">
+
+                <div>
+                    <span class="status-dot"></span>
+                    <span>CALCULATOR</span>
+                </div>
+
+                <i class="fas fa-calculator"></i>
+
+            </div>
+
+
+            <!-- Display -->
+            <section id="Display-area">
+
+                <div class="currentInput"></div>
+
+                <div class="answerScreen">0</div>
+
+            </section>
+
+
+            <!-- Keypad -->
+            <section class="keypad-btns">
+
+                <button
+                    type="button"
+                    class="fun_btn percent"
+                    value="%"
+                >
+                    %
+                </button>
+
+                <button
+                    type="button"
+                    class="fun_btn"
+                    id="erase"
+                    value=""
+                    aria-label="Delete"
+                >
+                    <i class="fas fa-backspace"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="fun_btn operator"
+                    value="/"
+                >
+                    ÷
+                </button>
+
+                <button
+                    type="button"
+                    class="fun_btn clear"
+                    id="clear"
+                    value=""
+                >
+                    AC
+                </button>
+
+
+                <button class="num_btn" value="7">7</button>
+                <button class="num_btn" value="8">8</button>
+                <button class="num_btn" value="9">9</button>
+
+                <button
+                    class="fun_btn operator"
+                    value="*"
+                >
+                    ×
+                </button>
+
+
+                <button class="num_btn" value="4">4</button>
+                <button class="num_btn" value="5">5</button>
+                <button class="num_btn" value="6">6</button>
+
+                <button
+                    class="fun_btn operator"
+                    value="-"
+                >
+                    −
+                </button>
+
+
+                <button class="num_btn" value="1">1</button>
+                <button class="num_btn" value="2">2</button>
+                <button class="num_btn" value="3">3</button>
+
+                <button
+                    class="fun_btn operator"
+                    value="+"
+                >
+                    +
+                </button>
+
+
+                <button class="num_btn double-zero" value="00">
+                    00
+                </button>
+
+                <button class="num_btn" value="0">
+                    0
+                </button>
+
+                <button class="num_btn" value=".">
+                    .
+                </button>
+
+                <button
+                    class="fun_btn evaluate"
+                    id="evaluate"
+                    value=""
+                >
+                    =
+                </button>
+
+            </section>
+
+        </div>
+
+        <div class="calculator-hint">
+            <span></span>
+            Interactive calculator
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const currentInput =
+            document.querySelector(".currentInput");
+
+        const answerScreen =
+            document.querySelector(".answerScreen");
+
+        const buttons =
+            document.querySelectorAll("button");
+
+        const eraseBtn =
+            document.querySelector("#erase");
+
+        const clearBtn =
+            document.querySelector("#clear");
+
+        const evaluateBtn =
+            document.querySelector("#evaluate");
+
+
+        let expression = "";
+
+        let justEvaluated = false;
+
+
+        /* ========================================
+           FORMAT DISPLAY
+        ======================================== */
+
+        function formatExpression(value) {
+
+            return value
+                .replace(/\*/g, " × ")
+                .replace(/\//g, " ÷ ")
+                .replace(/\+/g, " + ")
+                .replace(/-/g, " − ");
+
+        }
+
+
+        /* ========================================
+           SAFE CALCULATION
+        ======================================== */
+
+        function calculate(value) {
+
+            try {
+
+                if (!value) return 0;
+
+                let clean =
+                    value.replace(
+                        /(\d+(\.\d+)?)%/g,
+                        "($1/100)"
+                    );
+
+                clean =
+                    clean.replace(
+                        /[^0-9+\-*/().]/g,
+                        ""
+                    );
+
+                if (!clean) return 0;
+
+                const result =
+                    Function(
+                        `"use strict"; return (${clean})`
+                    )();
+
+                if (
+                    typeof result !== "number" ||
+                    !Number.isFinite(result)
+                ) {
+                    return 0;
+                }
+
+                return Number(
+                    result.toFixed(8)
+                );
+
+            } catch {
+
+                return 0;
+            }
+
+        }
+
+
+        /* ========================================
+           UPDATE DISPLAY
+        ======================================== */
+
+        function updateDisplay() {
+
+            currentInput.textContent =
+                formatExpression(expression);
+
+            if (!expression) {
+
+                answerScreen.textContent =
+                    "0";
+
+                return;
+            }
+
+
+            const result =
+                calculate(expression);
+
+            answerScreen.textContent =
+                result;
+        }
+
+
+        /* ========================================
+           BUTTON RIPPLE
+        ======================================== */
+
+        function createRipple(button) {
+
+            const ripple =
+                document.createElement("span");
+
+            ripple.className =
+                "ripple";
+
+            button.appendChild(ripple);
+
+            setTimeout(() => {
+
+                ripple.remove();
+
+            }, 600);
+
+        }
+
+
+        /* ========================================
+           NUMBER / OPERATOR INPUT
+        ======================================== */
+
+        buttons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    createRipple(button);
+
+                    const value =
+                        button.value;
+
+
+                    /* CLEAR */
+
+                    if (
+                        button.id === "clear"
+                    ) {
+
+                        expression = "";
+
+                        justEvaluated = false;
+
+                        updateDisplay();
+
+                        return;
+                    }
+
+
+                    /* DELETE */
+
+                    if (
+                        button.id === "erase"
+                    ) {
+
+                        expression =
+                            expression.slice(
+                                0,
+                                -1
+                            );
+
+                        updateDisplay();
+
+                        return;
+                    }
+
+
+                    /* EQUALS */
+
+                    if (
+                        button.id === "evaluate"
+                    ) {
+
+                        if (!expression)
+                            return;
+
+                        const result =
+                            calculate(
+                                expression
+                            );
+
+                        currentInput.textContent =
+                            formatExpression(
+                                expression
+                            );
+
+                        answerScreen.textContent =
+                            result;
+
+                        expression =
+                            String(result);
+
+                        justEvaluated = true;
+
+                        document
+                            .querySelector(
+                                ".calculator"
+                            )
+                            .classList
+                            .add(
+                                "calculated"
+                            );
+
+                        setTimeout(() => {
+
+                            document
+                                .querySelector(
+                                    ".calculator"
+                                )
+                                .classList
+                                .remove(
+                                    "calculated"
+                                );
+
+                        }, 500);
+
+                        return;
+                    }
+
+
+                    /* NORMAL INPUT */
+
+                    if (
+                        justEvaluated &&
+                        !["+", "-", "*", "/", "%"]
+                            .includes(value)
+                    ) {
+
+                        expression = "";
+
+                        justEvaluated = false;
+                    }
+
+
+                    /* OPERATOR */
+
+                    if (
+                        ["+", "-", "*", "/"]
+                            .includes(value)
+                    ) {
+
+                        if (!expression)
+                            return;
+
+                        if (
+                            ["+", "-", "*", "/"]
+                                .includes(
+                                    expression.slice(-1)
+                                )
+                        ) {
+
+                            expression =
+                                expression.slice(
+                                    0,
+                                    -1
+                                );
+                        }
+
+                    }
+
+
+                    expression += value;
+
+                    justEvaluated = false;
+
+                    updateDisplay();
+
+                }
+            );
+
+        });
+
+
+        /* ========================================
+   KEYBOARD SUPPORT
+======================================== */
+
+document.addEventListener("keydown", (event) => {
+
+    const key = event.key;
+
+    /* ========================================
+       DELETE = ALL CLEAR
+    ======================================== */
+
+    if (key === "Delete") {
+        clearBtn.click();
+        return;
+    }
+
+
+    /* ========================================
+       BACKSPACE = DELETE LAST CHARACTER
+    ======================================== */
+
+    if (key === "Backspace") {
+        eraseBtn.click();
+        return;
+    }
+
+
+    /* ========================================
+       ENTER / = = CALCULATE
+    ======================================== */
+
+    if (
+        key === "Enter" ||
+        key === "="
+    ) {
+        evaluateBtn.click();
+        return;
+    }
+
+
+    /* ========================================
+       ESC = ALL CLEAR
+    ======================================== */
+
+    if (key === "Escape") {
+        clearBtn.click();
+        return;
+    }
+
+
+    /* ========================================
+       NUMBERS + OPERATORS
+    ======================================== */
+
+    if (
+        /[0-9.+\-*/%]/.test(key)
+    ) {
+
+        const button =
+            [...buttons].find(
+                (btn) =>
+                    btn.value === key
+            );
+
+        if (button) {
+            button.click();
+        }
+    }
+
+});
+
+    </script>
+
+</body>
+
+</html>
