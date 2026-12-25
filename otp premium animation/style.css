@@ -1,0 +1,493 @@
+/* ============================================
+   Verify Your Number - Dual Theme Switcher (Light & Dark)
+   Micro-Animations Inside Orbit Cards
+   ============================================ */
+
+/* LIGHT THEME VARIABLES */
+body.theme-light {
+    --bg-page: linear-gradient(160deg, #fdf9f4 0%, #f5efe6 35%, #f0e8dc 70%, #ece3d4 100%);
+    --bg-card: rgba(255, 255, 255, 0.88);
+    --border-card: rgba(196, 162, 101, 0.25);
+    --bg-input: rgba(255, 255, 255, 0.85);
+    --border-input: #e8ddd0;
+    --accent-orange: #c4a265;
+    --accent-glow: rgba(196, 162, 101, 0.3);
+    --success-green: #22c55e;
+    --success-dark: #16a34a;
+    --success-glow: rgba(34, 197, 94, 0.35);
+    --text-main: #3d2e1c;
+    --text-muted: #8b7a66;
+    --drag-color: #d4c5b2;
+    --shadow-card: 0 30px 80px -15px rgba(139, 111, 71, 0.15);
+    --toggle-bg: rgba(139, 111, 71, 0.1);
+    --toggle-border: rgba(196, 162, 101, 0.3);
+    --toggle-color: #8b6f47;
+}
+
+/* DARK THEME VARIABLES */
+body.theme-dark {
+    --bg-page: #0c0c0e;
+    --bg-card: #16161a;
+    --border-card: #282832;
+    --bg-input: #1e1e26;
+    --border-input: #2d2d38;
+    --accent-orange: #ff5533;
+    --accent-glow: rgba(255, 85, 51, 0.35);
+    --success-green: #22c55e;
+    --success-dark: #16a34a;
+    --success-glow: rgba(34, 197, 94, 0.4);
+    --text-main: #ffffff;
+    --text-muted: #8e8e9e;
+    --drag-color: #383845;
+    --shadow-card: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+    --toggle-bg: rgba(255, 255, 255, 0.08);
+    --toggle-border: rgba(255, 255, 255, 0.15);
+    --toggle-color: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-page);
+    color: var(--text-main);
+    overflow: hidden;
+    position: relative;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* === Phone Modal Container === */
+.modal-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 24px 36px 44px;
+    border-radius: 36px;
+    background: var(--bg-card);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--border-card);
+    position: relative;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    transition: all 0.5s ease;
+    animation: modalEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalEnter {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Top Bar Controls */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 32px;
+}
+
+.drag-handle {
+    width: 44px;
+    height: 4px;
+    background: var(--drag-color);
+    border-radius: 2px;
+    transition: background 0.4s ease;
+}
+
+.theme-toggle-btn {
+    position: absolute;
+    right: -10px;
+    top: -6px;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--toggle-bg);
+    border: 1px solid var(--toggle-border);
+    color: var(--toggle-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 20;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.08);
+}
+
+.theme-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.theme-light .moon-icon { display: block; }
+body.theme-light .sun-icon { display: none; }
+body.theme-dark .moon-icon { display: none; }
+body.theme-dark .sun-icon { display: block; }
+
+/* Header */
+.header {
+    margin-bottom: 36px;
+}
+
+h1 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 10px;
+    letter-spacing: -0.4px;
+    transition: color 0.4s ease;
+}
+
+.modal-card.is-success h1 { color: var(--success-green); }
+
+.header p {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+    line-height: 1.5;
+    max-width: 320px;
+    margin: 0 auto;
+    transition: color 0.4s ease;
+}
+
+/* === Stage Area === */
+.stage-area {
+    position: relative;
+    min-height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+/* === PHASE 1: Horizontal Input Cells === */
+.inputs-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 10;
+}
+
+.input-cell {
+    position: relative;
+    width: 68px;
+    height: 76px;
+    border-radius: 20px;
+    background: var(--bg-input);
+    border: 2px solid var(--border-input);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.cell-glow {
+    position: absolute;
+    inset: -6px;
+    border-radius: 24px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+.input-cell.active .cell-glow { opacity: 1; }
+
+.input-cell.active {
+    border-color: var(--accent-orange);
+    background: var(--bg-input);
+    box-shadow: 0 6px 20px var(--accent-glow);
+    transform: translateY(-2px);
+}
+
+.input-cell.filled {
+    border-color: var(--border-input);
+}
+
+.otp-input {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-main);
+    background: transparent;
+    outline: none;
+    caret-color: transparent;
+    cursor: pointer;
+}
+
+.otp-input:disabled {
+    cursor: not-allowed;
+}
+
+.cursor-line {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px;
+    height: 28px;
+    background: var(--text-main);
+    border-radius: 1px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 11;
+}
+.input-cell.active:not(.filled) .cursor-line { animation: cursorBlink 1s ease-in-out infinite; }
+@keyframes cursorBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* === PHASE 2: Circular Circulation Stage (Slow Orbit + Upright Square Cards) === */
+.circular-stage {
+    display: none;
+    position: relative;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: scale(0.6);
+    opacity: 0;
+}
+
+.circular-stage.active {
+    display: flex;
+    transform: scale(1);
+    opacity: 1;
+    animation: stagePopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes stagePopIn {
+    from { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Concentric Track Rings */
+.track-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.track-outer {
+    inset: -4px;
+    border: 1.5px dashed var(--accent-orange);
+    opacity: 0.55;
+    animation: spinTrack 15s linear infinite;
+}
+
+.track-inner {
+    inset: 12px;
+    border: 1px solid var(--accent-glow);
+}
+
+@keyframes spinTrack { to { transform: rotate(360deg); } }
+
+/* Slow 5.0s Orbit Spinner */
+.orbit-spinner {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    animation: orbitSpin 5s linear infinite;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+@keyframes orbitSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Square Orbit Digit Cards (Counter-rotated to stay 100% upright + Micro Animations!) */
+.square-orbit-card {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--accent-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* 1. Diagonal Light Reflection Sweep inside card */
+.card-shine {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-25deg);
+    animation: shineSweep 2.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shineSweep {
+    0% { left: -100%; }
+    40%, 100% { left: 180%; }
+}
+
+/* 2. Pulsing Top-Right Corner Glow Accent */
+.card-glow {
+    position: absolute;
+    top: 0; right: 0;
+    width: 20px; height: 20px;
+    background: linear-gradient(135deg, transparent 35%, var(--accent-orange) 100%);
+    border-top-right-radius: 12px;
+    opacity: 0.9;
+    animation: cornerPulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes cornerPulse {
+    0% { opacity: 0.6; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* 3. Glowing Digit Breathing inside card */
+.digit-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    animation: textGlowPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes textGlowPulse {
+    0% { opacity: 0.85; transform: scale(0.96); }
+    100% { opacity: 1; transform: scale(1.06); }
+}
+
+/* Counter-rotated to stay 100% straight! */
+.square-orbit-card.pos-1 { top: 0; left: 50%; animation: counterSpin1 5s linear infinite; }
+.square-orbit-card.pos-2 { right: 0; top: 50%; animation: counterSpin2 5s linear infinite; }
+.square-orbit-card.pos-3 { bottom: 0; left: 50%; animation: counterSpin3 5s linear infinite; }
+.square-orbit-card.pos-4 { left: 0; top: 50%; animation: counterSpin4 5s linear infinite; }
+
+@keyframes counterSpin1 {
+    0% { transform: translateX(-50%) rotate(0deg); }
+    100% { transform: translateX(-50%) rotate(-360deg); }
+}
+@keyframes counterSpin2 {
+    0% { transform: translateY(-50%) rotate(0deg); }
+    100% { transform: translateY(-50%) rotate(-360deg); }
+}
+@keyframes counterSpin3 {
+    0% { transform: translateX(-50%) rotate(0deg); }
+    100% { transform: translateX(-50%) rotate(-360deg); }
+}
+@keyframes counterSpin4 {
+    0% { transform: translateY(-50%) rotate(0deg); }
+    100% { transform: translateY(-50%) rotate(-360deg); }
+}
+
+/* Center Green Checkmark Badge */
+.center-check-box {
+    position: relative;
+    z-index: 10;
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--success-dark), var(--success-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 10px 30px var(--success-glow);
+    opacity: 0;
+    transform: scale(0.3);
+    transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.center-check-box svg {
+    width: 34px;
+    height: 34px;
+}
+
+/* VERIFIED SUCCESS STATE */
+.circular-stage.is-success .orbit-spinner {
+    opacity: 0;
+    transform: scale(0.3);
+}
+
+.circular-stage.is-success .track-outer {
+    border-color: var(--success-green);
+    opacity: 0.7;
+}
+
+.circular-stage.is-success .center-check-box {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* === Footer Section === */
+.footer {
+    position: relative;
+    z-index: 10;
+}
+
+.resend-text {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.resend-text a {
+    color: var(--accent-orange);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+    transition: color 0.3s ease;
+}
+
+.resend-text a:hover {
+    text-decoration: underline;
+}
+
+/* Secure Badge (Appears on Success) */
+.secure-badge {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--success-green);
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.secure-badge.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .modal-card { padding: 20px 24px 36px; border-radius: 28px; max-width: 360px; }
+    .input-cell { width: 60px; height: 70px; }
+    .otp-input { font-size: 28px; }
+    h1 { font-size: 23px; }
+    .inputs-row { gap: 10px; }
+}

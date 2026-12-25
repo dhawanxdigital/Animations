@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#020002"
+    >
+
+    <title>Radha Ashtami — Divine Reveal</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <main id="scene">
+
+
+        <!-- =========================================
+             BACKGROUND CANVAS
+        ========================================== -->
+
+        <canvas id="canvas"></canvas>
+
+
+        <!-- =========================================
+             AMBIENT BACKGROUND
+        ========================================== -->
+
+        <div
+            class="light-bloom"
+            aria-hidden="true"
+        ></div>
+
+
+        <div
+            class="vignette"
+            aria-hidden="true"
+        ></div>
+
+
+        <div
+            class="grain"
+            aria-hidden="true"
+        ></div>
+
+
+        <!-- =========================================
+             BACKGROUND BHAJAN
+        ========================================== -->
+
+        <audio
+            id="bhajan"
+            src="assets/bhajan.mp3"
+            preload="auto"
+            loop
+        ></audio>
+
+
+        <!-- =========================================
+             MUSIC CONTROL
+        ========================================== -->
+
+        <button
+            id="musicControl"
+            class="music-control"
+            type="button"
+            aria-label="Play bhajan"
+            title="Play Bhajan"
+        >
+
+            <span
+                class="music-icon"
+                aria-hidden="true"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </span>
+
+        </button>
+
+
+        <!-- =========================================
+             CENTRAL DIVINE ENERGY
+        ========================================== -->
+
+        <div
+            class="divine-core"
+            aria-hidden="true"
+        >
+
+            <div class="core-glow"></div>
+
+            <div class="core-dot"></div>
+
+            <div class="core-rays"></div>
+
+        </div>
+
+
+        <!-- =========================================
+             RADHA RANI REVEAL
+        ========================================== -->
+
+        <section
+            class="radha-stage"
+            aria-label="Shri Radha Rani"
+        >
+
+
+            <!-- -------------------------------------
+                 RADHA AURA
+            -------------------------------------- -->
+
+            <div
+                class="radha-aura aura-one"
+                aria-hidden="true"
+            ></div>
+
+
+            <div
+                class="radha-aura aura-two"
+                aria-hidden="true"
+            ></div>
+
+
+            <!-- -------------------------------------
+                 DIVINE MANDALA
+            -------------------------------------- -->
+
+            <div
+                class="radha-mandala"
+                aria-hidden="true"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <!-- -------------------------------------
+                 RADHA IMAGE
+            -------------------------------------- -->
+
+            <div class="radha-image-wrap">
+
+                <img
+                    id="radhaImage"
+                    src="assets/radha.png"
+                    alt="Shri Radha Rani"
+                    draggable="false"
+                >
+
+
+                <!-- Light sweep across image -->
+
+                <div
+                    class="image-shine"
+                    aria-hidden="true"
+                ></div>
+
+            </div>
+
+
+            <!-- -------------------------------------
+                 GOLDEN DIVINE RINGS
+            -------------------------------------- -->
+
+            <div
+                class="gold-ring ring-one"
+                aria-hidden="true"
+            ></div>
+
+
+            <div
+                class="gold-ring ring-two"
+                aria-hidden="true"
+            ></div>
+
+
+            <div
+                class="gold-ring ring-three"
+                aria-hidden="true"
+            ></div>
+
+
+            <!-- -------------------------------------
+                 ORBIT PARTICLES
+            -------------------------------------- -->
+
+            <div
+                class="radha-orbit"
+                aria-hidden="true"
+            >
+
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             INTRO / TITLE LAYER
+        ========================================== -->
+
+        <section
+            class="intro"
+            aria-label="Radha Ashtami"
+        >
+
+
+            <!-- Small Sanskrit heading -->
+
+            <div class="small-text">
+                श्री राधा
+            </div>
+
+
+            <!-- Divine sparkle -->
+
+            <div
+                class="spark"
+                aria-hidden="true"
+            >
+                ✦
+            </div>
+
+
+            <!-- Main title -->
+
+            <h1 id="mainTitle">
+                राधा
+            </h1>
+
+
+            <!-- English title -->
+
+            <div class="english-title">
+                RADHA ASHTAMI
+            </div>
+
+
+            <!-- Mantra -->
+
+            <div class="mantra">
+                राधे राधे
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             FLOATING FLOWERS
+        ========================================== -->
+
+        <div
+            id="floatingFlowers"
+            aria-hidden="true"
+        ></div>
+
+
+        <!-- =========================================
+             FINAL BLESSING
+             Kept in separate lower visual zone
+        ========================================== -->
+
+        <section
+            class="final-message"
+            aria-label="Radha Ashtami blessing"
+        >
+
+
+            <!-- Decorative separator -->
+
+            <div
+                class="final-line"
+                aria-hidden="true"
+            ></div>
+
+
+            <!-- Main blessing phrase -->
+
+            <div class="final-words">
+                प्रेम • भक्ति • माधुर्य
+            </div>
+
+
+            <!-- Festival greeting -->
+
+            <div class="final-sub">
+                शुभ राधाष्टमी
+            </div>
+
+
+            <!-- Final mantra -->
+
+            <div class="final-mantra">
+                श्री राधे
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             REPLAY
+        ========================================== -->
+
+        <button
+            id="replay"
+            type="button"
+            aria-label="Replay animation"
+            title="Replay Animation"
+        >
+            ↻
+        </button>
+
+
+        <!-- =========================================
+             SIGNATURE
+        ========================================== -->
+
+        <div
+            class="signature"
+            aria-hidden="true"
+        >
+            RADHE RADHE
+        </div>
+
+
+    </main>
+
+
+    <!-- =============================================
+         JAVASCRIPT
+    ============================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

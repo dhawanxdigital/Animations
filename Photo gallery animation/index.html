@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>3D Interactive Gallery</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- BACKGROUND -->
+
+    <div class="background-grid"></div>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="noise"></div>
+
+    <div class="cursor-light"></div>
+
+
+    <!-- PAGE -->
+
+    <main class="experience">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="brand">
+                <span class="brand-dot"></span>
+
+                <span>
+                    VISUAL
+                    <small>ARCHIVE</small>
+                </span>
+            </div>
+
+
+            <div class="header-center">
+                INTERACTIVE COLLECTION
+            </div>
+
+
+            <div class="counter">
+                <strong id="currentNumber">01</strong>
+                <span>/ 06</span>
+            </div>
+
+        </header>
+
+
+        <!-- HERO TITLE -->
+
+        <section class="intro">
+
+            <span class="eyebrow">
+                <i></i>
+                DIGITAL EXPERIENCE
+            </span>
+
+            <h1>
+                Beyond
+                <span>the frame.</span>
+            </h1>
+
+        </section>
+
+
+        <!-- 3D STAGE -->
+
+        <section
+            class="stage"
+            id="stage"
+        >
+
+            <div
+                class="scene"
+                id="scene"
+            >
+
+
+                <!-- BACKGROUND ORBS -->
+
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+
+
+                <!-- CARDS -->
+
+                <article
+                    class="gallery-card"
+                    data-index="0"
+                >
+                    <div class="card-image">
+                        <img
+                            src="images/img-1.jpg"
+                            alt="Gallery image 1"
+                        >
+                    </div>
+                </article>
+
+
+                <article
+                    class="gallery-card"
+                    data-index="1"
+                >
+                    <div class="card-image">
+                        <img
+                            src="images/img-2.avif"
+                            alt="Gallery image 2"
+                        >
+                    </div>
+                </article>
+
+
+                <article
+                    class="gallery-card"
+                    data-index="2"
+                >
+                    <div class="card-image">
+                        <img
+                            src="images/img-3.avif"
+                            alt="Gallery image 3"
+                        >
+                    </div>
+                </article>
+
+
+                <article
+                    class="gallery-card"
+                    data-index="3"
+                >
+                    <div class="card-image">
+                        <img
+                            src="images/img-4.avif"
+                            alt="Gallery image 4"
+                        >
+                    </div>
+                </article>
+
+
+                <article
+                    class="gallery-card"
+                    data-index="4"
+                >
+                    <div class="card-image">
+                        <img
+                            src="images/img-5.avif"
+                            alt="Gallery image 5"
+                        >
+                    </div>
+                </article>
+
+
+                <article
+                    class="gallery-card"
+                    data-index="5"
+                >
+                    <div class="card-image">
+                        <img
+                            src="images/img-6.avif"
+                            alt="Gallery image 6"
+                        >
+                    </div>
+                </article>
+
+
+                <!-- CENTER LIGHT -->
+
+                <div class="center-glow"></div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM -->
+
+        <footer class="bottom">
+
+            <div class="scroll-hint">
+
+                <span class="mouse">
+                    <i></i>
+                </span>
+
+                <span>
+                    Scroll to explore
+                </span>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div class="progress-line">
+                    <span id="progressBar"></span>
+                </div>
+
+                <span id="progressText">
+                    01 / 06
+                </span>
+
+            </div>
+
+
+            <div class="bottom-label">
+                DRAG / SCROLL / EXPLORE
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

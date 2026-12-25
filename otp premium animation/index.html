@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Number | Hyper Process Animated</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-light">
+
+    <!-- Phone Modal Container -->
+    <div class="modal-card" id="modal-card">
+        
+        <!-- Header Controls (Theme Toggle) -->
+        <div class="top-bar">
+            <div class="drag-handle"></div>
+            <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Header Section -->
+        <div class="header">
+            <h1 id="title">Let's verify your number</h1>
+            <p id="subtitle">We've sent a 4-digit code to your phone. It'll auto-verify once entered.</p>
+        </div>
+
+        <!-- Stage Area -->
+        <div class="stage-area" id="stage-area">
+
+            <!-- PHASE 1: 4 Square Input Boxes -->
+            <div class="inputs-row" id="inputs-row">
+                <div class="input-cell" data-index="0">
+                    <div class="cell-glow"></div>
+                    <input type="text" class="otp-input" maxlength="1" data-index="0" inputmode="numeric" pattern="\d*" autocomplete="off">
+                    <div class="cursor-line"></div>
+                </div>
+                <div class="input-cell" data-index="1">
+                    <div class="cell-glow"></div>
+                    <input type="text" class="otp-input" maxlength="1" data-index="1" inputmode="numeric" pattern="\d*" autocomplete="off" disabled>
+                    <div class="cursor-line"></div>
+                </div>
+                <div class="input-cell" data-index="2">
+                    <div class="cell-glow"></div>
+                    <input type="text" class="otp-input" maxlength="1" data-index="2" inputmode="numeric" pattern="\d*" autocomplete="off" disabled>
+                    <div class="cursor-line"></div>
+                </div>
+                <div class="input-cell" data-index="3">
+                    <div class="cell-glow"></div>
+                    <input type="text" class="otp-input" maxlength="1" data-index="3" inputmode="numeric" pattern="\d*" autocomplete="off" disabled>
+                    <div class="cursor-line"></div>
+                </div>
+            </div>
+
+            <!-- PHASE 2: Circular Circulation Stage (4 rotating upright animated square cards) -->
+            <div class="circular-stage" id="circular-stage">
+                <!-- Circular Orbit Track Rings -->
+                <div class="track-ring track-outer"></div>
+                <div class="track-ring track-inner"></div>
+
+                <!-- Slow 360 Orbit Spinner carrying 4 upright animated square cards -->
+                <div class="orbit-spinner" id="orbit-spinner">
+                    <div class="square-orbit-card pos-1" id="soc-0">
+                        <span class="card-glow"></span>
+                        <span class="card-shine"></span>
+                        <span class="digit-text">4</span>
+                    </div>
+                    <div class="square-orbit-card pos-2" id="soc-1">
+                        <span class="card-glow"></span>
+                        <span class="card-shine"></span>
+                        <span class="digit-text">4</span>
+                    </div>
+                    <div class="square-orbit-card pos-3" id="soc-2">
+                        <span class="card-glow"></span>
+                        <span class="card-shine"></span>
+                        <span class="digit-text">5</span>
+                    </div>
+                    <div class="square-orbit-card pos-4" id="soc-3">
+                        <span class="card-glow"></span>
+                        <span class="card-shine"></span>
+                        <span class="digit-text">5</span>
+                    </div>
+                </div>
+
+                <!-- Center Green Checkmark Badge -->
+                <div class="center-check-box" id="center-check-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer" id="footer">
+            <p class="resend-text" id="resend-text">Didn't receive the code? <a href="#" id="resend-link">Resend</a></p>
+            <div class="secure-badge" id="secure-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Verified and Secure</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
