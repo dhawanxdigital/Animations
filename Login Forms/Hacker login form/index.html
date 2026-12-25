@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Developer Hub — Sign In</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="scene">
+
+    <!-- =========================
+         BACKGROUND GRID
+    ========================== -->
+
+    <div class="background-grid">
+
+        <div class="grid-overlay"></div>
+
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+
+    </div>
+
+
+    <!-- =========================
+         AMBIENT LIGHT
+    ========================== -->
+
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+
+    <!-- =========================
+         LOGIN CARD
+    ========================== -->
+
+    <div class="signin" id="signinCard">
+
+        <div class="card-glow"></div>
+
+
+        <!-- =========================
+             LOGIN CONTENT
+        ========================== -->
+
+        <div class="content" id="loginContent">
+
+            <!-- BRAND -->
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="ri-terminal-box-line"></i>
+                </div>
+
+                <div>
+
+                    <strong>tushar_web.studio</strong>
+
+                    <small>
+                        <span></span>
+                        SYSTEM ONLINE
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- HEADING -->
+
+            <div class="heading">
+
+                <span class="eyebrow">
+                    WELCOME BACK
+                </span>
+
+                <h2>
+                    Sign in<span>.</span>
+                </h2>
+
+                <p>
+                    Continue where you left off.
+                </p>
+
+            </div>
+
+
+            <!-- =========================
+                 FORM
+            ========================== -->
+
+            <form id="loginForm">
+
+                <!-- USERNAME -->
+
+                <div class="inputBox">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="inputWrap">
+
+                        <i class="ri-user-3-line"></i>
+
+                        <input
+                            id="username"
+                            type="text"
+                            placeholder="Enter username"
+                            autocomplete="username"
+                            required
+                        >
+
+                        <span class="inputLine"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="inputBox">
+
+                    <div class="label-row">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <button
+                            type="button"
+                            class="forgot"
+                        >
+                            Forgot?
+                        </button>
+
+                    </div>
+
+                    <div class="inputWrap">
+
+                        <i class="ri-lock-2-line"></i>
+
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="Enter password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="togglePassword"
+                            aria-label="Show password"
+                        >
+                            <i class="ri-eye-line"></i>
+                        </button>
+
+                        <span class="inputLine"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+
+                <div class="options">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="remember"
+                        >
+
+                        <span class="check"></span>
+
+                        Remember me
+
+                    </label>
+
+                    <span class="secure">
+
+                        <i class="ri-shield-check-line"></i>
+
+                        Secure
+
+                    </span>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    class="loginBtn"
+                    id="loginBtn"
+                    type="submit"
+                >
+
+                    <span class="buttonText">
+                        Sign In
+                    </span>
+
+                    <span class="loader"></span>
+
+                    <span class="successIcon">
+                        <i class="ri-check-line"></i>
+                    </span>
+
+                    <i class="arrow ri-arrow-right-line"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+                <span>OR CONTINUE WITH</span>
+            </div>
+
+
+            <!-- SOCIAL -->
+
+            <div class="socials">
+
+                <button type="button">
+                    <i class="ri-github-fill"></i>
+                    GitHub
+                </button>
+
+                <button type="button">
+                    <i class="ri-google-fill"></i>
+                    Google
+                </button>
+
+            </div>
+
+
+            <!-- SIGNUP -->
+
+            <div class="signup">
+
+                Don't have an account?
+
+                <a href="#">
+                    Create one
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SUCCESS SCREEN
+        ========================== -->
+
+        <div
+            class="success-screen"
+            id="successScreen"
+            aria-hidden="true"
+        >
+
+            <div class="success-circle">
+
+                <i class="ri-check-line"></i>
+
+            </div>
+
+            <h3>
+                Successfully Signed In
+            </h3>
+
+            <p>
+                Welcome back!
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         CORNER DETAILS
+    ========================== -->
+
+    <div class="corner top-left"></div>
+    <div class="corner top-right"></div>
+    <div class="corner bottom-left"></div>
+    <div class="corner bottom-right"></div>
+
+
+    <div class="version">
+        tushar_web.studio
+    </div>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1790 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #00ff66;
+    --green-bright: #39ff86;
+    --green-soft: #55d5b9;
+
+    --black: #000;
+    --white: #f5fff8;
+    --muted: #8a968f;
+
+    --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+
+    background: #000;
+    color: #fff;
+
+    font-family: "Quicksand", sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+
+/* =========================================================
+   SCENE
+========================================================= */
+
+.scene {
+    position: relative;
+
+    width: 100%;
+    height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(0,255,102,.055),
+            transparent 38%
+        ),
+        #000;
+}
+
+
+/* =========================================================
+   BACKGROUND GRID
+========================================================= */
+
+.background-grid {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+
+    gap: 2px;
+
+    z-index: 1;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   GRID CELLS
+========================================================= */
+
+.background-grid span {
+    position: relative;
+
+    display: block;
+
+    min-width: 0;
+    min-height: 0;
+
+    background: #151816;
+
+    border: 1px solid rgba(255,255,255,.018);
+
+    transition:
+        background .18s ease,
+        box-shadow .18s ease,
+        transform .18s cubic-bezier(.16,1,.3,1);
+
+    animation:
+        cellPulse 1.8s ease-in-out infinite alternate;
+}
+
+.background-grid span:nth-child(2n) {
+    animation-delay: -.3s;
+}
+
+.background-grid span:nth-child(3n) {
+    animation-delay: -.6s;
+}
+
+.background-grid span:nth-child(5n) {
+    animation-delay: -.9s;
+}
+
+.background-grid span:nth-child(7n) {
+    animation-delay: -1.2s;
+}
+
+.background-grid span:nth-child(11n) {
+    animation-delay: -1.5s;
+}
+
+@keyframes cellPulse {
+
+    0% {
+        background: #151816;
+    }
+
+    100% {
+        background: #0e120f;
+    }
+}
+
+
+/* =========================================================
+   FAST SCAN
+========================================================= */
+
+.background-grid::before {
+    content: "";
+
+    position: absolute;
+
+    left: -20%;
+    top: -30%;
+
+    width: 140%;
+    height: 18%;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent,
+            rgba(0,255,102,.04) 25%,
+            rgba(0,255,102,.48) 50%,
+            rgba(0,255,102,.04) 75%,
+            transparent
+        );
+
+    filter:
+        blur(2px)
+        drop-shadow(
+            0 0 16px rgba(0,255,102,.4)
+        );
+
+    animation:
+        gridScan 1.55s linear infinite;
+}
+
+@keyframes gridScan {
+
+    0% {
+        transform: translateY(-20%);
+    }
+
+    100% {
+        transform: translateY(720%);
+    }
+}
+
+
+/* =========================================================
+   SECOND SCAN
+========================================================= */
+
+.background-grid::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 4;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0,255,102,.025) 50%,
+            transparent 100%
+        );
+
+    animation:
+        screenPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes screenPulse {
+
+    0%,
+    100% {
+        opacity: .3;
+    }
+
+    50% {
+        opacity: .75;
+    }
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 6;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 12%,
+            rgba(0,0,0,.18) 42%,
+            rgba(0,0,0,.68) 100%
+        );
+}
+
+
+/* =========================================================
+   AMBIENT
+========================================================= */
+
+.ambient {
+    position: absolute;
+
+    width: 360px;
+    height: 360px;
+
+    border-radius: 50%;
+
+    filter: blur(110px);
+
+    opacity: .08;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+.ambient-left {
+    left: -190px;
+    top: 15%;
+
+    background: var(--green);
+}
+
+.ambient-right {
+    right: -190px;
+    bottom: 5%;
+
+    background: #00b94b;
+}
+
+
+/* =========================================================
+   LOGIN CARD
+========================================================= */
+
+.signin {
+    position: relative;
+
+    width:
+        min(410px, calc(100vw - 30px));
+
+    z-index: 20;
+
+    padding: 34px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(13,18,15,.95);
+
+    border:
+        1px solid rgba(0,255,102,.18);
+
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.85),
+        0 0 35px rgba(0,255,102,.055),
+        inset 0 1px 0 rgba(255,255,255,.045);
+
+    animation:
+        cardEnter .7s var(--ease) both;
+
+    transform-style: preserve-3d;
+
+    transition:
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+@keyframes cardEnter {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   TOP LIGHT
+========================================================= */
+
+.signin::before {
+    content: "";
+
+    position: absolute;
+
+    top: -1px;
+    left: 15%;
+
+    width: 70%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--green),
+            transparent
+        );
+
+    box-shadow:
+        0 0 12px rgba(0,255,102,.5);
+
+    opacity: .7;
+}
+
+
+/* =========================================================
+   CARD SUCCESS STATE
+========================================================= */
+
+.signin.success {
+    border-color:
+        rgba(0,255,102,.55);
+
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.9),
+        0 0 70px rgba(0,255,102,.16),
+        inset 0 0 30px rgba(0,255,102,.025);
+}
+
+
+/* =========================================================
+   CARD GLOW
+========================================================= */
+
+.card-glow {
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    right: -100px;
+    top: -100px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    filter: blur(100px);
+
+    opacity: .06;
+
+    pointer-events: none;
+
+    transition:
+        opacity .5s ease;
+}
+
+.signin.success .card-glow {
+    opacity: .16;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content {
+    position: relative;
+    width: 100%;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 28px;
+}
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: var(--green);
+
+    background:
+        rgba(0,255,102,.06);
+
+    border:
+        1px solid rgba(0,255,102,.24);
+
+    border-radius: 9px;
+
+    font-size: 19px;
+
+    box-shadow:
+        0 0 18px rgba(0,255,102,.07);
+
+    transition:
+        transform .4s var(--ease),
+        box-shadow .4s ease;
+}
+
+.signin.success .brand-icon {
+    transform:
+        scale(1.08)
+        rotate(-4deg);
+
+    box-shadow:
+        0 0 28px rgba(0,255,102,.22);
+}
+
+.brand strong {
+    display: block;
+
+    color: #f4fff7;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: .17em;
+}
+
+.brand small {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 4px;
+
+    color: #bec7c1;
+
+    font-size: 9px;
+
+    letter-spacing: .12em;
+}
+
+.brand small span {
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 7px var(--green);
+
+    animation:
+        statusBlink 1.3s ease-in-out infinite;
+}
+
+@keyframes statusBlink {
+
+    50% {
+        opacity: .25;
+    }
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--green);
+
+    font-size: 8px;
+    font-weight: 600;
+
+    letter-spacing: .23em;
+}
+
+.heading h2 {
+    margin: 0;
+
+    color: var(--white);
+
+    font-size: 36px;
+    line-height: 1;
+
+    font-weight: 600;
+
+    letter-spacing: -.045em;
+
+    text-align: center;
+
+    transition:
+        color .35s ease;
+}
+
+.heading h2 span {
+    color: var(--green);
+
+    text-shadow:
+        0 0 18px rgba(0,255,102,.25);
+}
+
+.heading p {
+    margin: 10px 0 0;
+
+    color: var(--green-soft);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+#loginForm {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 17px;
+}
+
+.inputBox label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: .1em;
+
+    text-transform: uppercase;
+}
+
+.label-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+.label-row label {
+    margin-bottom: 7px;
+}
+
+.forgot {
+    border: 0;
+
+    padding: 0;
+
+    color: #2eef7e;
+
+    background: transparent;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition:
+        color .2s ease;
+}
+
+.forgot:hover {
+    color: var(--green);
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.inputWrap {
+    position: relative;
+}
+
+.inputWrap > i {
+    position: absolute;
+
+    left: 14px;
+    top: 50%;
+
+    z-index: 2;
+
+    color: #59655e;
+
+    font-size: 16px;
+
+    transform:
+        translateY(-50%);
+
+    transition:
+        color .25s ease;
+}
+
+.inputWrap input {
+    width: 100%;
+    height: 51px;
+
+    padding:
+        0 43px;
+
+    border:
+        1px solid rgba(255,255,255,.07);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    color: #effff4;
+
+    background:
+        rgba(255,255,255,.045);
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.inputWrap input::placeholder {
+    color: #536059;
+}
+
+.inputWrap input:hover {
+    border-color:
+        rgba(0,255,102,.15);
+}
+
+.inputWrap input:focus {
+    border-color:
+        rgba(0,255,102,.42);
+
+    background:
+        rgba(0,255,102,.035);
+
+    box-shadow:
+        0 0 0 3px rgba(0,255,102,.04);
+}
+
+.inputWrap:focus-within > i {
+    color: var(--green);
+}
+
+
+/* =========================================================
+   INPUT LINE
+========================================================= */
+
+.inputLine {
+    position: absolute;
+
+    left: 12px;
+    right: 12px;
+    bottom: -1px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--green),
+            transparent
+        );
+
+    transform: scaleX(0);
+
+    transition:
+        transform .35s var(--ease);
+}
+
+.inputWrap:focus-within .inputLine {
+    transform: scaleX(1);
+}
+
+
+/* =========================================================
+   PASSWORD
+========================================================= */
+
+.togglePassword {
+    position: absolute;
+
+    right: 9px;
+    top: 50%;
+
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+    place-items: center;
+
+    border: 0;
+
+    color: #59655e;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transform:
+        translateY(-50%);
+
+    transition:
+        color .2s ease;
+}
+
+.togglePassword:hover {
+    color: var(--green);
+}
+
+
+/* =========================================================
+   OPTIONS
+========================================================= */
+
+.options {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    color: #657169;
+
+    font-size: 9px;
+}
+
+.remember {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    color: white;
+}
+
+.remember input {
+    display: none;
+}
+
+.check {
+    position: relative;
+
+    width: 14px;
+    height: 14px;
+
+    border:
+        1px solid #39443e;
+
+    border-radius: 4px;
+
+    transition: .2s ease;
+}
+
+.remember input:checked + .check {
+    border-color: var(--green);
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 10px rgba(0,255,102,.18);
+}
+
+.check::after {
+    content: "";
+
+    position: absolute;
+
+    left: 4px;
+    top: 1px;
+
+    width: 4px;
+    height: 7px;
+
+    border:
+        solid #001408;
+
+    border-width:
+        0 2px 2px 0;
+
+    opacity: 0;
+
+    transform:
+        rotate(45deg)
+        scale(.6);
+
+    transition:
+        .2s ease;
+}
+
+.remember input:checked + .check::after {
+    opacity: 1;
+
+    transform:
+        rotate(45deg)
+        scale(1);
+}
+
+.secure {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: 13px;
+
+    color: white;
+}
+
+.secure i {
+    color: var(--green);
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+========================================================= */
+
+.loginBtn {
+    position: relative;
+
+    width: 100%;
+    height: 51px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 2px;
+
+    overflow: hidden;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    color: #001408;
+
+    background:
+        linear-gradient(
+            110deg,
+            #00e85c,
+            #4dff94
+        );
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: .08em;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 28px rgba(0,255,102,.12);
+
+    transition:
+        transform .25s var(--ease),
+        box-shadow .25s ease,
+        background .35s ease;
+}
+
+.loginBtn::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent 25%,
+            rgba(255,255,255,.42) 50%,
+            transparent 75%
+        );
+
+    transform:
+        translateX(-120%);
+}
+
+.loginBtn:hover::before {
+    animation:
+        buttonShine .65s var(--ease);
+}
+
+@keyframes buttonShine {
+
+    to {
+        transform:
+            translateX(120%);
+    }
+}
+
+.loginBtn:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 16px 35px rgba(0,255,102,.19);
+}
+
+.loginBtn:active {
+    transform:
+        scale(.985);
+}
+
+.loginBtn:disabled {
+    cursor: default;
+}
+
+
+/* =========================================================
+   BUTTON CONTENT
+========================================================= */
+
+.buttonText {
+    position: relative;
+    z-index: 2;
+
+    transition:
+        opacity .2s ease,
+        transform .3s var(--ease);
+}
+
+.arrow {
+    position: relative;
+    z-index: 2;
+
+    font-size: 16px;
+
+    transition:
+        opacity .2s ease,
+        transform .3s var(--ease);
+}
+
+.loader {
+    position: absolute;
+
+    width: 17px;
+    height: 17px;
+
+    border:
+        2px solid rgba(0,20,8,.22);
+
+    border-top-color:
+        #001408;
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    animation:
+        spin .65s linear infinite;
+}
+
+@keyframes spin {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loginBtn.loading {
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            110deg,
+            #00d957,
+            #39ed7d
+        );
+}
+
+.loginBtn.loading .buttonText,
+.loginBtn.loading .arrow {
+    opacity: 0;
+}
+
+.loginBtn.loading .loader {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   SUCCESS ICON
+========================================================= */
+
+.successIcon {
+    position: absolute;
+
+    width: 24px;
+    height: 24px;
+
+    display: grid;
+    place-items: center;
+
+    border:
+        2px solid #001408;
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    transform:
+        scale(.3)
+        rotate(-30deg);
+
+    z-index: 3;
+}
+
+.successIcon i {
+    font-size: 16px;
+}
+
+.loginBtn.success {
+    background:
+        linear-gradient(
+            110deg,
+            #00ff66,
+            #6affaa
+        );
+}
+
+.loginBtn.success .buttonText,
+.loginBtn.success .arrow {
+    opacity: 0;
+}
+
+.loginBtn.success .successIcon {
+    animation:
+        successPop .45s var(--ease) forwards;
+}
+
+@keyframes successPop {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(.3)
+            rotate(-30deg);
+    }
+
+    65% {
+        opacity: 1;
+
+        transform:
+            scale(1.18)
+            rotate(5deg);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            scale(1)
+            rotate(0);
+    }
+}
+
+
+/* =========================================================
+   SOCIAL
+========================================================= */
+
+.divider {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 21px 0 14px;
+
+    color: #ffffff;
+
+    font-size: 9px;
+
+    letter-spacing: .15em;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background:
+        rgba(255,255,255,.055);
+}
+
+.socials {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 9px;
+}
+
+.socials button {
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    border:
+        1px solid rgba(255,255,255,.065);
+
+    border-radius: 9px;
+
+    color: #5ea17a;
+
+    background:
+        rgba(255,255,255,.025);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        .22s var(--ease);
+}
+
+.socials button:hover {
+    color: #effff4;
+
+    border-color:
+        rgba(0,255,102,.22);
+
+    background:
+        rgba(0,255,102,.035);
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =========================================================
+   SIGNUP
+========================================================= */
+
+.signup {
+    margin-top: 18px;
+
+    color: #cad1cd;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+.signup a {
+    color: var(--green);
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.signup a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   CORNERS
+========================================================= */
+
+.corner {
+    position: absolute;
+
+    width: 26px;
+    height: 26px;
+
+    z-index: 8;
+
+    opacity: .25;
+
+    pointer-events: none;
+}
+
+.corner::before,
+.corner::after {
+    content: "";
+
+    position: absolute;
+
+    background: var(--green);
+}
+
+.corner::before {
+    width: 16px;
+    height: 1px;
+}
+
+.corner::after {
+    width: 1px;
+    height: 16px;
+}
+
+.top-left {
+    top: 20px;
+    left: 20px;
+}
+
+.top-left::before,
+.top-left::after {
+    top: 0;
+    left: 0;
+}
+
+.top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.top-right::before,
+.top-right::after {
+    top: 0;
+    right: 0;
+}
+
+.bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.bottom-left::before,
+.bottom-left::after {
+    bottom: 0;
+    left: 0;
+}
+
+.bottom-right {
+    right: 20px;
+    bottom: 20px;
+}
+
+.bottom-right::before,
+.bottom-right::after {
+    right: 0;
+    bottom: 0;
+}
+
+
+/* =========================================================
+   VERSION
+========================================================= */
+
+.version {
+    position: absolute;
+
+    right: 22px;
+    bottom: 17px;
+
+    z-index: 8;
+
+    color: #303a34;
+
+    font-size: 7px;
+
+    letter-spacing: .15em;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .background-grid {
+        grid-template-columns:
+            repeat(8, 1fr);
+
+        grid-template-rows:
+            repeat(10, 1fr);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .background-grid {
+        grid-template-columns:
+            repeat(6, 1fr);
+
+        grid-template-rows:
+            repeat(12, 1fr);
+
+        gap: 1px;
+    }
+
+    .background-grid::before {
+        animation-duration:
+            1.25s;
+    }
+
+    .signin {
+        width:
+            calc(100vw - 26px);
+
+        padding:
+            27px 21px;
+
+        border-radius:
+            18px;
+
+        background:
+            rgba(11,15,13,.98);
+    }
+
+    .heading h2 {
+        font-size:
+            31px;
+    }
+
+    .ambient {
+        width: 280px;
+        height: 280px;
+
+        opacity: .06;
+    }
+
+    .corner,
+    .version {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .signin {
+        padding:
+            23px 18px;
+    }
+
+    .brand {
+        margin-bottom:
+            22px;
+    }
+
+    .heading {
+        margin-bottom:
+            21px;
+    }
+
+    #loginForm {
+        gap:
+            14px;
+    }
+
+    .inputWrap input {
+        height:
+            48px;
+    }
+
+    .loginBtn {
+        height:
+            49px;
+    }
+
+    .socials button {
+        height:
+            40px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration:
+            .01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            .01ms !important;
+    }
+}
+/* =========================================================
+   SUCCESS SCREEN
+========================================================= */
+
+.success-screen {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    text-align: center;
+
+    padding: 30px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform:
+        scale(.92)
+        translateY(10px);
+
+    transition:
+        opacity .4s ease,
+        transform .55s var(--ease),
+        visibility .4s ease;
+}
+
+
+/* =========================================================
+   SUCCESS STATE
+========================================================= */
+
+.signin.show-success .content {
+    opacity: 0;
+
+    transform:
+        scale(.94)
+        translateY(-12px);
+
+    pointer-events: none;
+
+    transition:
+        opacity .3s ease,
+        transform .45s var(--ease);
+}
+
+
+.signin.show-success .success-screen {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        scale(1)
+        translateY(0);
+
+    pointer-events: auto;
+}
+
+
+/* =========================================================
+   SUCCESS CIRCLE
+========================================================= */
+
+.success-circle {
+    position: relative;
+
+    width: 72px;
+    height: 72px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 22px;
+
+    border:
+        1px solid rgba(0,255,102,.45);
+
+    border-radius: 50%;
+
+    color: #001408;
+
+    background:
+        var(--green);
+
+    box-shadow:
+        0 0 0 0 rgba(0,255,102,.35),
+        0 0 35px rgba(0,255,102,.2);
+
+    transform: scale(.4);
+
+    animation:
+        successCircle .6s var(--ease) forwards;
+}
+
+
+.success-circle::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -8px;
+
+    border:
+        1px solid rgba(0,255,102,.22);
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    animation:
+        successRing .8s ease .15s forwards;
+}
+
+
+.success-circle i {
+    font-size: 38px;
+
+    font-weight: 700;
+
+    opacity: 0;
+
+    transform:
+        scale(.5)
+        rotate(-20deg);
+
+    animation:
+        successCheck .4s var(--ease) .2s forwards;
+}
+
+
+@keyframes successCircle {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(.4);
+    }
+
+    65% {
+        opacity: 1;
+
+        transform:
+            scale(1.12);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+}
+
+
+@keyframes successRing {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            scale(1.35);
+    }
+}
+
+
+@keyframes successCheck {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(.5)
+            rotate(-20deg);
+    }
+
+    70% {
+        opacity: 1;
+
+        transform:
+            scale(1.15)
+            rotate(5deg);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            scale(1)
+            rotate(0);
+    }
+}
+
+
+/* =========================================================
+   SUCCESS TEXT
+========================================================= */
+
+.success-screen h3 {
+    margin: 0;
+
+    color: var(--white);
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    letter-spacing: -.02em;
+
+    opacity: 0;
+
+    transform:
+        translateY(10px);
+
+    animation:
+        successText .5s var(--ease) .25s forwards;
+}
+
+
+.success-screen p {
+    margin: 8px 0 0;
+
+    color: var(--green-soft);
+
+    font-size: 11px;
+
+    letter-spacing: .04em;
+
+    opacity: 0;
+
+    transform:
+        translateY(8px);
+
+    animation:
+        successText .5s var(--ease) .35s forwards;
+}
+
+
+@keyframes successText {
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}

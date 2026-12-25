@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Form</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================================
+           BODY
+        ========================================================= */
+
+        html {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    #141e30,
+                    #243b55
+                );
+
+            font-family: "Poppins", sans-serif;
+        }
+
+
+        /* =========================================================
+           LOGIN BOX
+        ========================================================= */
+
+        .login-box {
+            position: relative;
+
+            width: 400px;
+
+            padding: 40px;
+
+            overflow: hidden;
+
+            background:
+                rgba(0, 0, 0, .52);
+
+            border:
+                1px solid rgba(3, 233, 244, .12);
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 15px 25px rgba(0, 0, 0, .6),
+
+                0 0 35px
+                rgba(3, 233, 244, .04);
+
+            animation:
+                cardEnter .7s cubic-bezier(.16, 1, .3, 1);
+        }
+
+
+        @keyframes cardEnter {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(20px)
+                    scale(.96);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        /* =========================================================
+           TITLE
+        ========================================================= */
+
+        .login-box h2 {
+            margin:
+                0 0 30px;
+
+            color: #fff;
+
+            text-align: center;
+
+            font-size: 28px;
+
+            font-weight: 500;
+
+            letter-spacing: -.02em;
+
+            text-shadow:
+                0 0 15px
+                rgba(3, 233, 244, .2);
+        }
+
+
+        .login-box h2 span {
+            color: #03e9f4;
+        }
+
+
+        /* =========================================================
+           FORM
+        ========================================================= */
+
+        .login-box form {
+            width: 100%;
+        }
+
+
+        /* =========================================================
+           INPUT
+        ========================================================= */
+
+        .user-box {
+            position: relative;
+
+            width: 100%;
+        }
+
+
+        .user-box input {
+            width: 100%;
+
+            padding:
+                10px 0;
+
+            margin-bottom: 30px;
+
+            color: #fff;
+
+            background:
+                transparent;
+
+            border: none;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.65);
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 15px;
+
+            transition:
+                border-color .3s ease,
+                box-shadow .3s ease;
+        }
+
+
+        .user-box input:focus {
+            border-bottom-color:
+                #03e9f4;
+
+            box-shadow:
+                0 1px 0
+                rgba(3,233,244,.35);
+        }
+
+
+        .user-box input::placeholder {
+            color: transparent;
+        }
+
+
+        /* =========================================================
+           FLOATING LABEL
+        ========================================================= */
+
+        .user-box label {
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            padding:
+                10px 0;
+
+            color: #fff;
+
+            font-size: 15px;
+
+            pointer-events: none;
+
+            transition:
+                .35s cubic-bezier(.16, 1, .3, 1);
+        }
+
+
+        .user-box input:focus ~ label,
+        .user-box input:valid ~ label {
+            top: -21px;
+
+            color:
+                #03e9f4;
+
+            font-size: 11px;
+
+            letter-spacing:
+                .04em;
+        }
+
+
+        /* =========================================================
+           PASSWORD
+        ========================================================= */
+
+        .password-box {
+            position: relative;
+        }
+
+
+        .password-toggle {
+            position: absolute;
+
+            right: 0;
+            bottom: 35px;
+
+            width: 30px;
+            height: 30px;
+
+            display: grid;
+            place-items: center;
+
+            border: 0;
+
+            color:
+                #8193a5;
+
+            background:
+                transparent;
+
+            cursor: pointer;
+
+            transition:
+                color .25s ease;
+        }
+
+
+        .password-toggle:hover {
+            color:
+                #03e9f4;
+        }
+
+
+        /* =========================================================
+           FORGOT PASSWORD
+        ========================================================= */
+
+        .forgot-password {
+            margin:
+                -12px 0 12px;
+
+            text-align:
+                right;
+        }
+
+
+        .forgot-password a {
+            color:
+                #b7c3cf;
+
+            font-size:
+                11px;
+
+            text-decoration:
+                none;
+
+            transition:
+                color .25s ease;
+        }
+
+
+        .forgot-password a:hover {
+            color:
+                #03e9f4;
+        }
+
+
+        /* =========================================================
+           SUBMIT BUTTON
+        ========================================================= */
+
+        .submit-btn {
+            position: relative;
+
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding:
+                10px 22px;
+
+            overflow: hidden;
+
+            color:
+                #03e9f4;
+
+            background:
+                transparent;
+
+            border: 0;
+
+            font-family: inherit;
+
+            font-size:
+                14px;
+
+            font-weight:
+                500;
+
+            letter-spacing:
+                4px;
+
+            text-transform:
+                uppercase;
+
+            text-decoration:
+                none;
+
+            cursor: pointer;
+
+            transition:
+                .5s;
+        }
+
+
+        .submit-btn:hover {
+            color: #fff;
+
+            background:
+                #03e9f4;
+
+            border-radius:
+                5px;
+
+            box-shadow:
+                0 0 5px #03e9f4,
+                0 0 25px #03e9f4,
+                0 0 50px #03e9f4,
+                0 0 100px #03e9f4;
+        }
+
+
+        /* =========================================================
+           BUTTON ANIMATION — ORIGINAL CONCEPT
+        ========================================================= */
+
+        .submit-btn span {
+            position: absolute;
+
+            display: block;
+        }
+
+
+        /* TOP */
+
+        .submit-btn span:nth-child(1) {
+            top: 0;
+            left: -100%;
+
+            width: 100%;
+            height: 2px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    #03e9f4
+                );
+
+            animation:
+                btn-anim1 1s linear infinite;
+        }
+
+
+        @keyframes btn-anim1 {
+
+            0% {
+                left: -100%;
+            }
+
+            50%,
+            100% {
+                left: 100%;
+            }
+        }
+
+
+        /* RIGHT */
+
+        .submit-btn span:nth-child(2) {
+            top: -100%;
+            right: 0;
+
+            width: 2px;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    transparent,
+                    #03e9f4
+                );
+
+            animation:
+                btn-anim2 1s linear infinite;
+
+            animation-delay:
+                .25s;
+        }
+
+
+        @keyframes btn-anim2 {
+
+            0% {
+                top: -100%;
+            }
+
+            50%,
+            100% {
+                top: 100%;
+            }
+        }
+
+
+        /* BOTTOM */
+
+        .submit-btn span:nth-child(3) {
+            right: -100%;
+            bottom: 0;
+
+            width: 100%;
+            height: 2px;
+
+            background:
+                linear-gradient(
+                    270deg,
+                    transparent,
+                    #03e9f4
+                );
+
+            animation:
+                btn-anim3 1s linear infinite;
+
+            animation-delay:
+                .5s;
+        }
+
+
+        @keyframes btn-anim3 {
+
+            0% {
+                right: -100%;
+            }
+
+            50%,
+            100% {
+                right: 100%;
+            }
+        }
+
+
+        /* LEFT */
+
+        .submit-btn span:nth-child(4) {
+            bottom: -100%;
+            left: 0;
+
+            width: 2px;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    360deg,
+                    transparent,
+                    #03e9f4
+                );
+
+            animation:
+                btn-anim4 1s linear infinite;
+
+            animation-delay:
+                .75s;
+        }
+
+
+        @keyframes btn-anim4 {
+
+            0% {
+                bottom: -100%;
+            }
+
+            50%,
+            100% {
+                bottom: 100%;
+            }
+        }
+
+
+        /* =========================================================
+           SUCCESS STATE
+        ========================================================= */
+
+        .success {
+            display: none;
+
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            min-height: 250px;
+
+            text-align: center;
+
+            animation:
+                successEnter .6s
+                cubic-bezier(.16,1,.3,1);
+        }
+
+
+        .login-box.success-state form,
+        .login-box.success-state h2 {
+            display: none;
+        }
+
+
+        .login-box.success-state .success {
+            display: flex;
+        }
+
+
+        .success-icon {
+            width: 65px;
+            height: 65px;
+
+            display: grid;
+            place-items: center;
+
+            margin-bottom: 18px;
+
+            color: #06131b;
+
+            background:
+                #03e9f4;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 20px
+                rgba(3,233,244,.55),
+
+                0 0 55px
+                rgba(3,233,244,.2);
+
+            font-size: 25px;
+
+            animation:
+                successPop .55s
+                cubic-bezier(.16,1,.3,1);
+        }
+
+
+        .success h3 {
+            color: #fff;
+
+            font-size: 21px;
+
+            font-weight: 500;
+        }
+
+
+        .success p {
+            margin-top: 7px;
+
+            color: #91a0ad;
+
+            font-size: 11px;
+        }
+
+
+        @keyframes successPop {
+
+            0% {
+                opacity: 0;
+
+                transform:
+                    scale(.35)
+                    rotate(-15deg);
+            }
+
+            70% {
+                transform:
+                    scale(1.12)
+                    rotate(4deg);
+            }
+
+            100% {
+                transform:
+                    scale(1)
+                    rotate(0);
+            }
+        }
+
+
+        @keyframes successEnter {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    scale(.9)
+                    translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    scale(1)
+                    translateY(0);
+            }
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding:
+                    15px;
+            }
+
+
+            .login-box {
+                width:
+                    100%;
+
+                max-width:
+                    400px;
+
+                padding:
+                    34px 28px;
+
+                border-radius:
+                    9px;
+            }
+
+
+            .login-box h2 {
+                font-size:
+                    25px;
+
+                margin-bottom:
+                    27px;
+            }
+
+
+            .user-box input {
+                font-size:
+                    14px;
+            }
+
+
+            .user-box label {
+                font-size:
+                    14px;
+            }
+
+
+            .submit-btn {
+                font-size:
+                    13px;
+
+                letter-spacing:
+                    3px;
+            }
+        }
+
+
+        /* =========================================================
+           SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 350px) {
+
+            .login-box {
+                padding:
+                    30px 22px;
+            }
+
+            .success h3 {
+                font-size:
+                    18px;
+            }
+        }
+
+
+        /* =========================================================
+           REDUCED MOTION
+        ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration:
+                    .01ms !important;
+
+                animation-iteration-count:
+                    1 !important;
+
+                transition-duration:
+                    .01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="login-box" id="loginBox">
+
+        <!-- LOGIN -->
+
+        <h2>
+            Login<span>.</span>
+        </h2>
+
+        <form id="loginForm">
+
+            <div class="user-box">
+
+                <input
+                    type="text"
+                    id="username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="username">
+                    Username
+                </label>
+
+            </div>
+
+
+            <div class="user-box password-box">
+
+                <input
+                    type="password"
+                    id="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <label for="password">
+                    Password
+                </label>
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    id="passwordToggle"
+                    aria-label="Show password"
+                >
+                    <i class="fas fa-eye"></i>
+                </button>
+
+            </div>
+
+
+            <div class="forgot-password">
+
+                <a href="#">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="submitBtn"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
+                Submit
+
+            </button>
+
+        </form>
+
+
+        <!-- SUCCESS -->
+
+        <div class="success">
+
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+
+            <h3>
+                Successfully Signed In
+            </h3>
+
+            <p>
+                Welcome back. You're all set.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        "use strict";
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const loginBox =
+            document.querySelector("#loginBox");
+
+        const loginForm =
+            document.querySelector("#loginForm");
+
+        const password =
+            document.querySelector("#password");
+
+        const passwordToggle =
+            document.querySelector("#passwordToggle");
+
+
+        /* =========================================================
+           PASSWORD TOGGLE
+        ========================================================= */
+
+        passwordToggle.addEventListener(
+            "click",
+            () => {
+
+                const isPassword =
+                    password.type === "password";
+
+                password.type =
+                    isPassword
+                        ? "text"
+                        : "password";
+
+                passwordToggle.innerHTML =
+                    isPassword
+                        ? '<i class="fas fa-eye-slash"></i>'
+                        : '<i class="fas fa-eye"></i>';
+
+                passwordToggle.setAttribute(
+                    "aria-label",
+                    isPassword
+                        ? "Hide password"
+                        : "Show password"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           LOGIN / SUCCESS ANIMATION
+        ========================================================= */
+
+        loginForm.addEventListener(
+            "submit",
+            (event) => {
+
+                event.preventDefault();
+
+                if (!loginForm.checkValidity()) {
+
+                    loginForm.reportValidity();
+
+                    return;
+                }
+
+
+                const submitBtn =
+                    document.querySelector("#submitBtn");
+
+                submitBtn.disabled = true;
+
+                submitBtn.style.pointerEvents =
+                    "none";
+
+                submitBtn.style.opacity =
+                    ".7";
+
+
+                /*
+                    Small delay gives the neon
+                    button animation time to feel natural.
+                */
+
+                setTimeout(
+                    () => {
+
+                        loginBox.classList.add(
+                            "success-state"
+                        );
+
+                    },
+                    650
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
