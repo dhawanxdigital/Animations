@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Will you go out with me?</title>
+  <meta name="description" content="Will you go out with me? A cute little card — say yes (the No button won't let you say no)." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='14'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./valentine.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="mainCard">
+
+      <div id="questionSection">
+        <div class="gif-container">
+          <img src="./photos/ask.gif" alt="Two cute bears hugging with a heart" width="200" height="200" />
+        </div>
+        <h1>Will you go out with me?</h1>
+        <div class="btn-group">
+          <button class="yes-btn" id="yesBtn" type="button">Yes!</button>
+          <button class="no-btn"  id="noBtn"  type="button">No</button>
+        </div>
+      </div>
+
+      <div class="success-message" id="successSection" hidden>
+        <div class="gif-container">
+          <img src="./photos/yay.gif" alt="A happy bear cheering yes" width="200" height="200" />
+        </div>
+        <h2>Yay! It's a date! 💖</h2>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="./valentine.js"></script>
+</body>
+</html>

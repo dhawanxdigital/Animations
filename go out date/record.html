@@ -1,0 +1,137 @@
+<!doctype html>
+<!--
+  RECORDING RIG (not shipped — not a Vite build input).
+  Tutorial-style frame in the reference style: the live page fills the TOP
+  edge-to-edge (no blank background) under a browser bar, with HTML/CSS/JS code
+  panels below. The page drives its own scripted cursor via window.start();
+  this rig just calls it and waits for window.__recDone.
+  Recorded by the screencast script at 540×960 (→ 1080×1920).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Go Out With Me? — recording rig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:540px; height:960px; overflow:hidden; }
+  body{
+    position:relative;
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    color:#ece8fb;
+    background:#15111f;                 /* only shows behind the code panels */
+  }
+
+  /* ---- live page : fills the whole top, no blank background ---- */
+  .device{
+    position:absolute; top:0; left:0;
+    width:540px; height:686px;
+    background:#fce3ec;
+    overflow:hidden;
+  }
+  .device__bar{
+    height:36px; display:flex; align-items:center; gap:7px;
+    padding:0 14px; background:#171327; border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .device__bar i{ width:11px; height:11px; border-radius:50%; }
+  .device__bar i:nth-child(1){ background:#ff5f57; }
+  .device__bar i:nth-child(2){ background:#febc2e; }
+  .device__bar i:nth-child(3){ background:#28c840; }
+  .device__title{ margin-left:8px; font-size:12.5px; font-weight:500; letter-spacing:.01em; color:#ece8fb; white-space:nowrap; }
+  .device__title b{ font-weight:700; background:linear-gradient(92deg,#ff5d8f,#ff9ec7); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .device__url{
+    margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:10px;
+    color:#9a93b8; background:#0e0b1a; padding:3px 10px; border-radius:7px; white-space:nowrap;
+  }
+  .device iframe{ display:block; width:100%; height:calc(100% - 36px); border:0; background:#fce3ec; }
+
+  /* ---- code panels ---- */
+  .code{
+    position:absolute; left:14px; right:14px; top:686px; height:260px;
+    display:flex; gap:9px;
+  }
+  .panel{
+    flex:1; min-width:0;
+    background:#15111f; border:1px solid rgba(255,255,255,.06);
+    border-radius:11px; padding:9px 10px; overflow:hidden;
+    box-shadow:0 10px 26px -16px #000;
+  }
+  .panel h4{
+    font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:500;
+    margin-bottom:7px; letter-spacing:.06em;
+  }
+  .panel--html h4{ color:#ff7eb6; }
+  .panel--css  h4{ color:#7fb0ff; }
+  .panel pre{
+    font-family:"JetBrains Mono",monospace;
+    font-size:8.4px; line-height:1.66; color:#cdd0e8; white-space:pre;
+  }
+  .c{ color:#6d6a86; font-style:italic; }   /* comment  */
+  .t{ color:#ff7eb6; }                       /* tag      */
+  .a{ color:#ffb86c; }                       /* attr     */
+  .s{ color:#a5e075; }                       /* string   */
+  .k{ color:#c792ea; }                       /* keyword  */
+  .f{ color:#82aaff; }                       /* fn/sel   */
+  .n{ color:#f78c6c; }                       /* number   */
+</style>
+</head>
+<body>
+  <div class="device">
+    <div class="device__bar">
+      <i></i><i></i><i></i>
+      <span class="device__title">Go Out With Me? — <b>HTML · CSS</b></span>
+      <span class="device__url">localhost / valentine</span>
+    </div>
+    <iframe id="app" src="./index.html?record" title="Go out with me card"></iframe>
+  </div>
+
+  <div class="code">
+    <div class="panel panel--html">
+      <h4>Html</h4>
+<pre><span class="c">&lt;!-- the question --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">id</span>=<span class="s">"question"</span><span class="t">&gt;</span>
+ <span class="t">&lt;img</span> <span class="a">src</span>=<span class="s">"ask.gif"</span><span class="t">&gt;</span>
+ <span class="t">&lt;h1&gt;</span>Will you go
+   out with me?<span class="t">&lt;/h1&gt;</span>
+ <span class="t">&lt;button</span> <span class="a">id</span>=<span class="s">"yesBtn"</span><span class="t">&gt;</span>
+   Yes!<span class="t">&lt;/button&gt;</span>
+ <span class="t">&lt;button</span> <span class="a">id</span>=<span class="s">"noBtn"</span><span class="t">&gt;</span>
+   No<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/div&gt;</span></pre>
+    </div>
+
+    <div class="panel panel--css">
+      <h4>CSS</h4>
+<pre><span class="c">/* the runaway No */</span>
+<span class="f">.no-btn.is-loose</span> {
+  <span class="k">position</span>: fixed;
+  <span class="k">left</span>: <span class="n">0</span>; <span class="k">top</span>: <span class="n">0</span>;
+  <span class="k">transition</span>:
+    transform <span class="n">.25s</span>;
+}
+<span class="f">.yes-btn</span>:<span class="f">hover</span> {
+  <span class="k">transform</span>:
+    <span class="f">scale</span>(<span class="n">1.1</span>);
+}</pre>
+    </div>
+
+  </div>
+
+<script>
+  const iframe = document.getElementById('app');
+  function go(){
+    const w = iframe.contentWindow;
+    if (!w || typeof w.start !== 'function') { setTimeout(go, 100); return; }
+    w.start();
+    const iv = setInterval(() => {
+      if (w.__recDone) { clearInterval(iv); window.__done = true; }
+    }, 80);
+  }
+  if (iframe.contentWindow && iframe.contentWindow.start) setTimeout(go, 150);
+  else iframe.addEventListener('load', () => setTimeout(go, 250));
+</script>
+</body>
+</html>

@@ -1,0 +1,887 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+
+    --bg: #030509;
+
+    --blue: #2ea4f2;
+    --blue-light: #8bdcff;
+
+    --white: #ffffff;
+
+    --track: rgba(255, 255, 255, .075);
+
+    --ease: cubic-bezier(.16, 1, .3, 1);
+
+}
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+html,
+body {
+
+    width: 100%;
+    min-height: 100%;
+
+    margin: 0;
+
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    background: var(--bg);
+
+    color: var(--white);
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+
+    user-select: none;
+
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page {
+
+    position: relative;
+
+    width: 100%;
+    min-height: 100svh;
+
+    display: grid;
+
+    place-items: center;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(46, 164, 242, .075),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at center,
+            rgba(255,255,255,.018),
+            transparent 55%
+        ),
+
+        linear-gradient(
+            135deg,
+            #020305,
+            #070a0f 50%,
+            #020305
+        );
+
+}
+
+
+/* =========================================================
+   BACKGROUND GRID
+========================================================= */
+
+.page::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: .22;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,.015) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.015) 1px,
+            transparent 1px
+        );
+
+    background-size: 72px 72px;
+
+    mask-image:
+        radial-gradient(
+            circle at center,
+            #000,
+            transparent 72%
+        );
+
+    -webkit-mask-image:
+        radial-gradient(
+            circle at center,
+            #000,
+            transparent 72%
+        );
+
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.download {
+
+    position: relative;
+
+    width: 230px;
+    height: 230px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(46,164,242,.045),
+            rgba(255,255,255,.008) 58%,
+            transparent 75%
+        );
+
+    cursor: pointer;
+
+    isolation: isolate;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform .45s var(--ease);
+
+}
+
+
+.download:hover {
+
+    transform: scale(1.025);
+
+}
+
+
+.download:active {
+
+    transform: scale(.96);
+
+}
+
+
+.download:focus-visible {
+
+    outline:
+        2px solid
+        rgba(139,220,255,.8);
+
+    outline-offset: 10px;
+
+}
+
+
+/* =========================================================
+   GLOW
+========================================================= */
+
+.download__glow {
+
+    position: absolute;
+
+    inset: -42px;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(46,164,242,.18),
+            transparent 68%
+        );
+
+    filter: blur(28px);
+
+    opacity: .4;
+
+    z-index: -1;
+
+    transition:
+        opacity .5s ease,
+        transform .7s var(--ease);
+
+}
+
+
+.download:hover .download__glow {
+
+    opacity: .7;
+
+    transform: scale(1.08);
+
+}
+
+
+.download.is-downloading .download__glow {
+
+    opacity: .72;
+
+    transform: scale(1.08);
+
+}
+
+
+.download.is-complete .download__glow {
+
+    opacity: .95;
+
+    transform: scale(1.16);
+
+}
+
+
+/* =========================================================
+   RING
+========================================================= */
+
+.download__ring {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    transform: rotate(-90deg);
+
+}
+
+
+/* =========================================================
+   RING BASE
+========================================================= */
+
+.ring {
+
+    fill: none;
+
+    stroke-width: 7;
+
+}
+
+
+/* =========================================================
+   RING TRACK
+========================================================= */
+
+.ring-track {
+
+    stroke: var(--track);
+
+}
+
+
+/* =========================================================
+   RING PROGRESS
+========================================================= */
+
+.ring-progress {
+
+    /*
+       Circle radius = 88
+
+       circumference:
+       2 × PI × 88
+       = 552.9203
+    */
+
+    stroke: var(--blue);
+
+    stroke-width: 7;
+
+    stroke-linecap: round;
+
+    stroke-dasharray: 552.9203;
+
+    stroke-dashoffset: 552.9203;
+
+    filter:
+
+        drop-shadow(
+            0 0 7px
+            rgba(46,164,242,.42)
+        );
+
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.download__content {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   PERCENTAGE
+========================================================= */
+
+.percentage {
+
+    position: absolute;
+
+    left: 50%;
+    top: 42%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.8);
+
+    min-width: 72px;
+
+    text-align: center;
+
+    font-size: 37px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: -.055em;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--white);
+
+    opacity: 0;
+
+    transition:
+
+        opacity .3s ease,
+
+        transform .45s var(--ease);
+
+}
+
+
+/*
+   IMPORTANT:
+
+   Before clicking:
+   percentage has NO text + opacity 0.
+*/
+
+.download.is-downloading .percentage {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+}
+
+
+/* =========================================================
+   DOWNLOAD ICON
+========================================================= */
+
+.download-icon {
+
+    position: absolute;
+
+    left: 50%;
+    top: 61%;
+
+    width: 50px;
+    height: 68px;
+
+    transform:
+        translate(-50%, -50%);
+
+    opacity: 1;
+
+    transition:
+
+        opacity .35s ease,
+
+        transform .55s var(--ease);
+
+}
+
+
+/* =========================================================
+   SHAFT
+========================================================= */
+
+.icon-shaft {
+
+    position: absolute;
+
+    left: 50%;
+    top: 0;
+
+    width: 8px;
+    height: 39px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 999px;
+
+    background: var(--white);
+
+    box-shadow:
+        0 0 13px
+        rgba(255,255,255,.13);
+
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.icon-arrow {
+
+    position: absolute;
+
+    left: 50%;
+    top: 27px;
+
+    width: 22px;
+    height: 22px;
+
+    transform:
+        translateX(-50%)
+        rotate(45deg);
+
+    border-right:
+        8px solid var(--white);
+
+    border-bottom:
+        8px solid var(--white);
+
+}
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+.icon-base {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 48px;
+    height: 8px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 999px;
+
+    background: var(--white);
+
+}
+
+
+/* =========================================================
+   DOWNLOADING ICON STATE
+========================================================= */
+
+.download.is-downloading .download-icon {
+
+    opacity: .13;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.78);
+
+}
+
+
+/* =========================================================
+   SUCCESS ICON
+========================================================= */
+
+.success-icon {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 82px;
+    height: 82px;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.35);
+
+    opacity: 0;
+
+    transition:
+
+        opacity .3s ease,
+
+        transform .65s var(--ease);
+
+}
+
+
+/* =========================================================
+   CHECK
+========================================================= */
+
+.check-one,
+.check-two {
+
+    position: absolute;
+
+    display: block;
+
+    height: 8px;
+
+    border-radius: 999px;
+
+    background: var(--white);
+
+    box-shadow:
+
+        0 0 15px
+        rgba(255,255,255,.3);
+
+}
+
+
+.check-one {
+
+    width: 28px;
+
+    left: 8px;
+    top: 45px;
+
+    transform:
+        rotate(45deg);
+
+}
+
+
+.check-two {
+
+    width: 52px;
+
+    right: 1px;
+    top: 35px;
+
+    transform:
+        rotate(-45deg);
+
+}
+
+
+/* =========================================================
+   COMPLETE STATE
+========================================================= */
+
+.download.is-complete .percentage {
+
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.5);
+
+}
+
+
+.download.is-complete .download-icon {
+
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.5);
+
+}
+
+
+.download.is-complete .success-icon {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.particles {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+}
+
+
+.particles i {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background:
+        var(--blue-light);
+
+    box-shadow:
+
+        0 0 10px
+        rgba(46,164,242,.75);
+
+    opacity: 0;
+
+}
+
+
+/* =========================================================
+   PARTICLE DIRECTIONS
+========================================================= */
+
+.particles i:nth-child(1) {
+    --angle: 0deg;
+}
+
+.particles i:nth-child(2) {
+    --angle: 45deg;
+}
+
+.particles i:nth-child(3) {
+    --angle: 90deg;
+}
+
+.particles i:nth-child(4) {
+    --angle: 135deg;
+}
+
+.particles i:nth-child(5) {
+    --angle: 180deg;
+}
+
+.particles i:nth-child(6) {
+    --angle: 225deg;
+}
+
+.particles i:nth-child(7) {
+    --angle: 270deg;
+}
+
+.particles i:nth-child(8) {
+    --angle: 315deg;
+}
+
+
+/* =========================================================
+   PARTICLE ACTIVE
+========================================================= */
+
+.download.is-complete .particles {
+
+    opacity: 1;
+
+}
+
+
+.download.is-complete .particles i {
+
+    animation:
+        burst .8s var(--ease) forwards;
+
+}
+
+
+@keyframes burst {
+
+    0% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--angle))
+            translateY(0)
+            scale(1);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--angle))
+            translateY(82px)
+            scale(.15);
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .download {
+
+        width: 200px;
+        height: 200px;
+
+    }
+
+
+    .percentage {
+
+        font-size: 32px;
+
+        top: 41%;
+
+    }
+
+
+    .download-icon {
+
+        top: 61%;
+
+        transform:
+            translate(-50%, -50%)
+            scale(.9);
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .download {
+
+        width: 180px;
+        height: 180px;
+
+    }
+
+
+    .percentage {
+
+        font-size: 29px;
+
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .download,
+    .download *,
+    .download *::before,
+    .download *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}

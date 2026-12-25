@@ -1,0 +1,215 @@
+<!doctype html>
+<!--
+  RECORDING RIG for DEN (not shipped; dev-only). Coding-showcase frame in the
+  reference style: browser chrome + the live husky login (iframe, scaled up to
+  fill) on top, three HTML/CSS/JS code columns below, and a scripted cursor that
+  fills the form, covers the husky's eyes, peeks, and signs in. Same-origin, so
+  it drives the iframe DOM directly + dispatches pointermove so the eyes follow.
+  The shipped page is untouched. Recorded at 1080x1920 by record_den.mjs.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Den — showcase rig</title>
+<style>
+  :root{ --chrome-h:64px; --code-h:470px; --panel:#12121b; --txt:#c8cede; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:1080px; height:1920px; overflow:hidden; background:#0e1017;
+    font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif; }
+  .frame{ position:relative; width:1080px; height:1920px; display:flex; flex-direction:column; }
+
+  /* chrome */
+  .chrome{ position:relative; height:var(--chrome-h); flex:0 0 var(--chrome-h);
+    display:flex; align-items:center; padding:0 24px; background:#1c1c27; border-bottom:1px solid #2b2b3a; }
+  .lights{ display:flex; gap:10px; } .lights i{ width:15px; height:15px; border-radius:50%; display:block; }
+  .lights .r{ background:#ff5f57; } .lights .y{ background:#febc2e; } .lights .g{ background:#28c840; }
+  .title{ position:absolute; left:0; right:0; text-align:center; pointer-events:none;
+    font-size:23px; font-weight:500; letter-spacing:.2px; color:#e7e7f0; }
+  .title .dim,.title .dot{ color:#6a6a7c; margin:0 4px; }
+  .title .h{ color:#ff6b81; font-weight:600; } .title .c{ color:#5aa3ff; font-weight:600; } .title .j{ color:#ffcb47; font-weight:600; }
+  .url{ margin-left:auto; font-size:20px; color:#8a8a9c; z-index:1; }
+
+  /* live page */
+  .stagewrap{ position:relative; width:1080px; height:calc(1920px - var(--chrome-h) - var(--code-h)); overflow:hidden; background:#0e1017; }
+  #stage{ width:1080px; height:100%; border:0; display:block; }
+  .cursor{ position:absolute; top:0; left:0; width:30px; height:30px; z-index:6; pointer-events:none; opacity:0;
+    transform:translate(-3px,-2px); transition:opacity .25s ease;
+    background:no-repeat center/contain url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 28 28'%3E%3Cpath d='M6 3.5 L6 22.5 L11.2 17.4 L14.4 24.2 L17.3 22.9 L14.2 16.3 L21.4 16.3 Z' fill='white' stroke='%23222' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .cursor.show{ opacity:1; } .cursor.press{ transform:translate(-3px,-2px) scale(.82); }
+  .cursor.press::after{ content:""; position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px;
+    border-radius:50%; border:2px solid rgba(122,179,255,.7); animation:ring .4s ease-out; }
+  @keyframes ring{ from{ transform:scale(.3); opacity:.9; } to{ transform:scale(1); opacity:0; } }
+
+  /* code columns */
+  .code{ flex:0 0 var(--code-h); height:var(--code-h); display:grid; grid-template-columns:1fr 1fr 1fr;
+    background:var(--panel); border-top:1px solid #272738; }
+  .col{ padding:16px 20px; overflow:hidden; border-right:1px solid rgba(255,255,255,.05); }
+  .col:last-child{ border-right:0; }
+  .colhead{ font-size:20px; font-weight:700; margin-bottom:12px; letter-spacing:.3px; }
+  .colhead.html{ color:#ff8fab; } .colhead.css{ color:#82aaff; } .colhead.js{ color:#ffcb6b; }
+  pre{ margin:0; } pre code{ display:block; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:14px; line-height:1.62; color:var(--txt); white-space:pre; tab-size:2; background:none; padding:0; }
+  .hljs-comment{ color:#6b7488; font-style:italic; }
+  .hljs-tag,.hljs-name,.hljs-selector-tag{ color:#ff8fab; }
+  .hljs-attr,.hljs-selector-class,.hljs-selector-id,.hljs-property{ color:#82aaff; }
+  .hljs-string,.hljs-selector-attr{ color:#a5e075; }
+  .hljs-keyword,.hljs-built_in,.hljs-literal{ color:#c792ea; }
+  .hljs-title,.hljs-title.function_{ color:#82d7ff; }
+  .hljs-number,.hljs-attribute{ color:#f7a072; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="chrome">
+      <div class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <div class="title">Den <span class="dim">—</span> <span class="h">HTML</span><span class="dot">·</span><span class="c">CSS</span><span class="dot">·</span><span class="j">JS</span></div>
+      <div class="url">localhost / den</div>
+    </div>
+
+    <div class="stagewrap">
+      <iframe id="stage" src="./index.html" scrolling="no" title="Den login"></iframe>
+      <div class="cursor" id="cursor"></div>
+    </div>
+
+    <div class="code">
+      <div class="col">
+        <div class="colhead html">Html</div>
+        <pre><code class="language-html">&lt;!-- the husky guards --&gt;
+&lt;svg class="fox"&gt;…paws…&lt;/svg&gt;
+
+&lt;!-- Sign in is a door --&gt;
+&lt;button class="btn doorbtn"&gt;
+  &lt;span class="doorbtn__label"&gt;
+    Sign in&lt;/span&gt;
+  &lt;span class="dooric"&gt;
+    &lt;span class="dooric__frame"&gt;…
+    &lt;span class="dooric__panel"&gt;…
+    &lt;span class="dooric__person"&gt;
+      &lt;svg&gt;…stickman…&lt;/svg&gt;
+  &lt;/span&gt;
+&lt;/button&gt;</code></pre>
+      </div>
+
+      <div class="col">
+        <div class="colhead css">CSS</div>
+        <pre><code class="language-css">/* the door swings open */
+.btn.dooropen .dooric__panel{
+  transform: rotateY(72deg);
+}
+.btn.dooropen .dooric__glow{
+  opacity: .95;            /* light */
+}
+/* legs swing, knees bend */
+.btn.walking .leg--front{
+  animation: thighF .46s
+    linear infinite;
+}
+/* …then walk on through */
+.btn.out .dooric__person{
+  transform: translateX(36px);
+  opacity: 0;
+}</code></pre>
+      </div>
+
+      <div class="col">
+        <div class="colhead js">JS</div>
+        <pre><code class="language-javascript">// door → walk through → in
+form.onsubmit = async (e) =&gt; {
+  e.preventDefault();
+  btn.classList.add('dooropen');
+  await wait(380);
+  btn.classList.add('walking');
+  btn.classList.add('out');
+  await wait(760);           // walk
+  btn.classList.remove(
+    'walking', 'dooropen');
+  fox.classList.add('is-happy');
+};</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>
+  (function(){
+    try{ if(window.hljs){ document.querySelectorAll('pre code').forEach(el=>hljs.highlightElement(el)); } }catch(e){}
+
+    const iframe = document.getElementById('stage');
+    const cursor = document.getElementById('cursor');
+    const sleep = ms => new Promise(r=>setTimeout(r,ms));
+    const ease = p => 1 - Math.pow(1-p, 2.2);
+    const tween = (d,fn) => new Promise(res=>{const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/d);fn(p);p<1?requestAnimationFrame(f):res();})(performance.now());});
+
+    function doc(){ return iframe.contentDocument; }
+    function q(s){ return doc().querySelector(s); }
+    function center(el){ const r=el.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2}; }
+    // dispatch a pointermove into the page so the husky's eyes follow the cursor
+    function look(x,y){ try{ iframe.contentWindow.dispatchEvent(new PointerEvent('pointermove',{clientX:x,clientY:y,bubbles:true})); }catch(_){} }
+    function moveTo(el,d){ const to=center(el); const sx=parseFloat(cursor.style.left)||to.x, sy=parseFloat(cursor.style.top)||to.y;
+      return tween(d,p=>{ const e=ease(p); const x=sx+(to.x-sx)*e, y=sy+(to.y-sy)*e; cursor.style.left=x+'px'; cursor.style.top=y+'px'; look(x,y); }); }
+    async function typeInto(el,text,per){ el.focus(); for(const ch of text){ el.value+=ch; el.dispatchEvent(new Event('input',{bubbles:true})); await sleep(per); } }
+    function press(){ cursor.classList.add('press'); setTimeout(()=>cursor.classList.remove('press'),170); }
+    const mark = k => { window.__beats[k] = performance.now() - window.__t0; };
+
+    window.__ready = false; window.__done = false; window.__beats = {};
+
+    async function run(){
+      window.__t0 = performance.now();
+      const user = q('#username'), pass = q('#password'), reveal = q('.reveal'), btn = q('.btn'), auth = q('.auth');
+      // replay the entrance so the clip opens on it
+      if(auth){ auth.classList.remove('is-in'); void auth.offsetWidth; auth.classList.add('is-in'); }
+      await sleep(680);
+      cursor.classList.add('show');
+
+      // username — husky reads along
+      await moveTo(user, 380); press();
+      await typeInto(user, 'frostpup', 76);
+      mark('user');
+      await sleep(150);
+
+      // password focus — THE MONEY SHOT: paws slap up over the eyes
+      await moveTo(pass, 300); press();
+      pass.focus(); mark('cover');
+      await sleep(280);
+      await typeInto(pass, 'snowday!', 76);
+      await sleep(180);
+
+      // reveal — paws lower, husky peeks over them
+      await moveTo(reveal, 290); await sleep(50); press();
+      reveal.click(); mark('peek');
+      await sleep(760);
+
+      // hide again — paws cover back up
+      press(); reveal.click(); mark('cover2');
+      await sleep(360);
+
+      // sign in — THE DOOR: opens → stickman walks through → husky celebrates
+      await moveTo(btn, 300); await sleep(90); press();
+      btn.click(); mark('submit');
+      cursor.classList.remove('show');
+      await sleep(1560);            // door open → walk through → close (matches app.js)
+      mark('success');
+      await sleep(1120);            // hold the happy husky
+      window.__done = true;
+    }
+    window.startShow = run;
+
+    function ready(){
+      try{
+        const d = iframe.contentDocument;
+        if(d && d.querySelector('.card .btn')){
+          // enlarge the whole husky+card (crisp — re-rasterised at scale) to fill the frame
+          const auth = d.querySelector('.auth');
+          if(auth){ auth.style.transform = 'scale(1.8)'; auth.style.transformOrigin = 'center'; }
+          window.__ready = true; return;
+        }
+      }catch(_){}
+      setTimeout(ready, 120);
+    }
+    iframe.addEventListener('load', () => setTimeout(ready, 250));
+    setTimeout(ready, 500);
+  })();
+  </script>
+</body>
+</html>

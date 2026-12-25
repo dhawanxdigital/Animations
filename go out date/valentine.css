@@ -1,0 +1,142 @@
+/* Be My Valentine? — a cute Valentine card.
+   The original look, kept. Only best-practice cleanups underneath:
+   co-located CSS/JS, the runaway No button moves by transform (not top/left),
+   reduced-motion + keyboard support, and a gentle fade into the success card. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: linear-gradient(135deg, #fce3ec, #ffe8cc);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.container { width: 100%; display: flex; justify-content: center; }
+
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(255, 182, 193, 0.4);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+.gif-container img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  color: #ff4d6d;
+  font-size: 3em;
+  margin-bottom: 30px;
+  line-height: 1.2;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 18px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  transition: transform 0.25s ease, background-color 0.3s ease;
+}
+
+.yes-btn {
+  background-color: #ff4d6d;
+  color: white;
+  box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+}
+
+.yes-btn:hover { transform: scale(1.1); background-color: #e63950; }
+
+.no-btn {
+  background-color: #dedede;
+  color: #333;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* the No button leaves the flow and roams by transform once it starts running */
+.no-btn.is-loose { position: fixed; left: 0; top: 0; z-index: 10; transition: transform 0.25s ease; }
+
+/* recorder: drop the white box so the content sits on the existing pink background */
+html.rec .card { background: transparent; box-shadow: none; }
+
+.success-message[hidden] { display: none; }
+.success-message {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fadeUp {
+  0%   { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.success-message h2 {
+  font-family: 'Dancing Script', cursive;
+  color: #ff4d6d;
+  font-size: 2.5em;
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card, .success-message { animation: none; }
+  .no-btn.is-loose { transition: none; }
+}
+
+/* 📱 Mobile */
+@media (max-width: 600px) {
+  .card { padding: 25px; border-radius: 20px; }
+  h1 { font-size: 2em; }
+  .gif-container img { width: 150px; height: 150px; }
+  button { padding: 12px 25px; font-size: 16px; }
+}
+
+/* 📲 Tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+  h1 { font-size: 2.5em; }
+  .gif-container img { width: 180px; height: 180px; }
+}
+
+/* recorder cursor (only shown during a recording) */
+.rec-cursor { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); will-change: transform; }
+.rec-cursor svg { display: block; transition: transform .12s ease; }
+.rec-cursor.press svg { transform: scale(.74); }          /* the cursor dips on click */
+.rec-ring {                                                 /* a ripple ring fired on click */
+  position: absolute; left: 6px; top: 4px;
+  width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  border-radius: 50%; border: 3px solid rgba(255, 77, 109, .95);
+  pointer-events: none; animation: recRing .5s ease-out forwards;
+}
+@keyframes recRing {
+  from { transform: scale(.3);  opacity: .95; }
+  to   { transform: scale(2.3); opacity: 0; }
+}

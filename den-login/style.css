@@ -1,0 +1,428 @@
+/* ============================================================
+   DEN — a premium "peeking husky" sign-in.
+   The husky pup tracks the caret while you type your username, slaps
+   his paws over his eyes the moment the password field is focused,
+   and lowers them to peek when you tap "show password".
+   Vanilla, dependency-free. transform/opacity only.
+   ============================================================ */
+
+*,
+*::before,
+*::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-1: #191d2a;
+  --bg-2: #0e1017;
+
+  --accent: #7ab3ff;
+  --accent-2: #a7ccff;
+  --accent-deep: #4f8ff0;
+
+  --ink: #eef2f8;
+  --muted: rgba(238, 242, 248, 0.60);
+  --faint: rgba(238, 242, 248, 0.40);
+  --line: rgba(255, 255, 255, 0.10);
+  --field: rgba(255, 255, 255, 0.045);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 0.72, 0.16, 1);
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg-2);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  overflow-x: hidden;
+}
+
+/* ---------- ambient backdrop ---------- */
+.ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ambient::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #232a3c 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2) 72%);
+}
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(70px); opacity: 0.5; mix-blend-mode: screen;
+  will-change: transform;
+}
+.orb--a {
+  width: 46vmax; height: 46vmax; left: -14vmax; top: -18vmax;
+  background: radial-gradient(closest-side, rgba(122, 179, 255, 0.55), transparent);
+  animation: float-a 22s ease-in-out infinite;
+}
+.orb--b {
+  width: 40vmax; height: 40vmax; right: -16vmax; bottom: -20vmax;
+  background: radial-gradient(closest-side, rgba(110, 205, 200, 0.40), transparent);
+  animation: float-b 28s ease-in-out infinite;
+}
+@keyframes float-a { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(6vmax, 4vmax) scale(1.1); } }
+@keyframes float-b { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-5vmax, -3vmax) scale(1.12); } }
+
+.motes { position: absolute; inset: 0; }
+.mote {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,222,255,0.9), transparent 70%);
+  animation: mote-drift var(--dur, 14s) ease-in-out infinite alternate;
+  opacity: 0;
+}
+@keyframes mote-drift {
+  0%   { opacity: 0; transform: translate(0,0); }
+  20%  { opacity: 0.7; }
+  100% { opacity: 0; transform: translate(var(--dx, 20px), var(--dy, -60px)); }
+}
+
+.grain {
+  position: absolute; inset: -50%;
+  background-image: url("./textures/grain.png");
+  background-size: 260px;
+  opacity: 0.05;
+  animation: grain 6s steps(6) infinite;
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-4%, 3%); }
+  40%  { transform: translate(3%, -5%); }
+  60%  { transform: translate(-3%, 4%); }
+  80%  { transform: translate(5%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- layout ---------- */
+.auth {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 410px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===================== HUSKY ===================== */
+.fox-stage {
+  position: relative;
+  z-index: 3;
+  width: 232px;
+  margin-bottom: -46px;      /* husky peeks over the top edge of the card */
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.45));
+  transform: translate3d(var(--fox-x, 0), var(--fox-y, 0), 0);
+}
+.fox { display: block; width: 100%; height: auto; overflow: visible; }
+.fox__shadow { fill: rgba(0,0,0,0.28); filter: blur(4px); }
+
+/* eyes track the caret / cursor via --px / --py set in JS */
+.eye__ball { transform: translate(var(--px, 0px), var(--py, 0px)); }
+
+/* per-part transform setup */
+.ear, .eye, .paw, .tongue { transform-box: fill-box; transform-origin: center; }
+.ear--l, .ear--r { transform-origin: 50% 94%; }   /* pricked ears pivot at the base */
+
+.eye { transition: transform 0.12s ease; }
+.fox.is-blink .eye { transform: scaleY(0.08); }
+
+.mouth { fill: none; stroke: #2b2b33; stroke-width: 3; stroke-linecap: round; }
+
+/* happy tongue — tucked away until the success squint */
+.tongue {
+  opacity: 0;
+  transform-origin: center top;
+  transform: scaleY(0.35);
+  transition: opacity 0.25s ease, transform 0.32s var(--ease-spring);
+}
+
+.blush { opacity: 0.5; transition: opacity 0.35s ease; }   /* huskies get a little rosy */
+
+/* ears react */
+.ear { transition: transform 0.4s var(--ease-spring); }
+
+/* --- the money move: paws parked down, slap up to cover the eyes --- */
+.paw {
+  transform: translateY(116px) scale(0.88);
+  transition: transform 0.44s var(--ease-spring);
+  filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22));
+}
+
+.fox.is-cover .paw { transform: translateY(0) scale(1); }
+.fox.is-cover .blush { opacity: 0.95; }
+.fox.is-cover .ear--l { transform: rotate(-9deg); }
+.fox.is-cover .ear--r { transform: rotate(9deg); }
+
+/* peek: lower the paws so the eyes clear their top edge */
+.fox.is-peek .paw {
+  transform: translateY(50px) scale(1);
+  transition: transform 0.34s var(--ease-out);
+}
+.fox.is-peek .blush { opacity: 0.95; }
+.fox.is-peek .ear--l { transform: rotate(-5deg); }
+.fox.is-peek .ear--r { transform: rotate(5deg); }
+
+/* happy squint on success */
+.fox.is-happy .eye { transform: scaleY(0.18); }
+.fox.is-happy .blush { opacity: 0.85; }
+.fox.is-happy .mouth { transform: translateY(1px); }
+.fox.is-happy .tongue { opacity: 1; transform: scaleY(1); }
+
+/* idle breathing bob */
+.fox { animation: fox-bob 5.2s ease-in-out infinite; }
+@keyframes fox-bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-0.6deg); } }
+
+/* ===================== CARD ===================== */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 58px 34px 30px;
+  border-radius: 26px;
+  background: linear-gradient(162deg, rgba(42, 48, 64, 0.62), rgba(17, 21, 31, 0.5));
+  backdrop-filter: blur(26px) saturate(1.3);
+  -webkit-backdrop-filter: blur(26px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 44px 90px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.card__sheen {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, -10%), rgba(255, 255, 255, 0.14), transparent 45%);
+}
+
+.card__head { text-align: center; margin-bottom: 22px; }
+.brand {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--accent-2), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub { margin-top: 5px; font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+
+.form { display: flex; flex-direction: column; gap: 15px; }
+
+/* floating-label fields */
+.field { position: relative; }
+.field input {
+  width: 100%;
+  padding: 21px 16px 8px;
+  font-size: 1rem; font-weight: 500;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+#password { padding-right: 48px; }
+.field input:focus {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(122, 179, 255, 0.22);
+}
+.field label {
+  position: absolute; left: 16px; top: 16px;
+  font-size: 1rem; color: var(--muted);
+  pointer-events: none; transform-origin: left top;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+  transform: translateY(-11px) scale(0.72);
+  color: var(--accent-2);
+}
+
+/* reveal */
+.reveal {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; display: grid; place-items: center;
+  background: transparent; border: 0; border-radius: 10px;
+  color: var(--muted); cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.reveal:hover { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.reveal svg { width: 20px; height: 20px; }
+.reveal .icon-off { display: none; }
+.reveal.is-on .icon-on { display: none; }
+.reveal.is-on .icon-off { display: block; }
+
+/* remember / forgot */
+.row { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; margin-top: 1px; }
+.check { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; color: var(--muted); user-select: none; }
+.check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.check__box {
+  width: 18px; height: 18px; border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.05);
+  display: grid; place-items: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.check__box::after {
+  content: ""; width: 5px; height: 9px;
+  border: 2px solid #10233f; border-top: 0; border-left: 0;
+  transform: rotate(45deg) scale(0); margin-top: -2px;
+  transition: transform 0.18s var(--ease-spring);
+}
+.check input:checked + .check__box { background: linear-gradient(135deg, var(--accent-2), var(--accent)); border-color: transparent; }
+.check input:checked + .check__box::after { transform: rotate(45deg) scale(1); }
+.check input:focus-visible + .check__box { box-shadow: 0 0 0 3px rgba(122, 179, 255, 0.32); }
+
+.link { color: var(--accent-2); text-decoration: none; transition: color 0.2s ease; }
+.link:hover { color: var(--accent); text-decoration: underline; }
+
+/* submit — a little door (ported from 27-portal, re-themed DEN blue):
+   the white stickman walks through the opening door on sign-in. */
+.btn {
+  position: relative;
+  margin-top: 6px; min-height: 60px; padding: 0 18px 0 26px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0;
+  font-size: 1.02rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #3f7fe0 0%, #2456a6 54%, #1b3f7e 100%);
+  border: 1px solid rgba(150, 190, 255, 0.34);
+  border-radius: 14px; cursor: pointer; isolation: isolate;
+  box-shadow: 0 16px 30px -10px rgba(31, 79, 160, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 22px 40px -12px rgba(31, 79, 160, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.btn:active { transform: translateY(0) scale(0.99); }
+.btn:disabled { cursor: default; }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.doorbtn__label { position: relative; z-index: 1; letter-spacing: 0.01em; white-space: nowrap; transition: opacity 0.3s ease; }
+.btn.walking .doorbtn__label { opacity: 0.6; }
+
+/* the door icon: a warm-lit frame + a blue panel that swings open */
+.dooric { position: relative; width: 62px; height: 38px; flex: none; perspective: 300px; z-index: 1; }
+.dooric__frame {
+  position: absolute; right: 0; top: 2px; width: 28px; height: 34px;
+  border-radius: 5px; overflow: hidden;
+  background: linear-gradient(180deg, #0b1a38, #060d20);
+  box-shadow: inset 0 0 0 1.5px rgba(150, 190, 255, 0.3);
+}
+.dooric__glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(62% 72% at 50% 46%, rgba(255, 214, 150, 0.95), rgba(255, 190, 110, 0) 72%);
+  opacity: 0; transition: opacity 0.35s var(--ease-out);
+}
+.dooric__panel {
+  position: absolute; right: 0; top: 2px; width: 28px; height: 34px; border-radius: 5px;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent) 55%, var(--accent-deep));
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.24), inset -6px 0 10px rgba(0, 0, 0, 0.28);
+  transform-origin: right center; transform: rotateY(0deg);
+  transition: transform 0.42s var(--ease-out);
+  backface-visibility: hidden;
+}
+.dooric__handle {
+  position: absolute; left: 4px; top: 50%; width: 2.5px; height: 10px; border-radius: 2px;
+  transform: translateY(-50%); background: linear-gradient(180deg, #fff, #cfe0ff);
+}
+.dooric__person {
+  position: absolute; left: 2px; bottom: 2px; color: #fff;
+  transition: transform 0.74s var(--ease-out), opacity 0.3s var(--ease-out) 0.36s;
+}
+.dooric__person svg { display: block; overflow: visible; }
+
+/* stickman rig — each limb pivots at its joint (fill-box top = the joint) */
+.leg, .arm, .shin { transform-box: fill-box; transform-origin: 50% 0; }
+.person__bob, .person { transform-box: fill-box; transform-origin: 50% 100%; }
+.leg--front { transform: rotate(11deg); }
+.leg--back  { transform: rotate(-11deg); }
+.arm--front { transform: rotate(-9deg); }
+.arm--back  { transform: rotate(9deg); }
+.leg--front .shin, .leg--back .shin { transform: rotate(7deg); }
+.person { transition: transform 0.25s var(--ease-out); }
+
+/* the walk cycle — thighs & arms swing in opposite phase, knees bend, body bobs */
+.btn.walking .person { transform: rotate(4deg); }
+.btn.walking .leg--front { animation: thighF 0.46s linear infinite; }
+.btn.walking .leg--back  { animation: thighB 0.46s linear infinite; }
+.btn.walking .leg--front .shin { animation: shinF 0.46s linear infinite; }
+.btn.walking .leg--back  .shin { animation: shinB 0.46s linear infinite; }
+.btn.walking .arm--front { animation: armF 0.46s linear infinite; }
+.btn.walking .arm--back  { animation: armB 0.46s linear infinite; }
+.btn.walking .person__bob { animation: bob 0.23s linear infinite; }
+@keyframes thighF { 0%,100% { transform: rotate(26deg); }  50% { transform: rotate(-24deg); } }
+@keyframes thighB { 0%,100% { transform: rotate(-24deg); } 50% { transform: rotate(26deg); } }
+@keyframes armF   { 0%,100% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } }
+@keyframes armB   { 0%,100% { transform: rotate(24deg); }  50% { transform: rotate(-24deg); } }
+@keyframes shinF  { 0% { transform: rotate(8deg); }  25% { transform: rotate(48deg); } 55% { transform: rotate(10deg); } 100% { transform: rotate(8deg); } }
+@keyframes shinB  { 0% { transform: rotate(34deg); } 30% { transform: rotate(6deg); }  78% { transform: rotate(44deg); } 100% { transform: rotate(34deg); } }
+@keyframes bob    { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+
+/* the sequence: door opens → stickman walks through → door closes */
+.btn.dooropen .dooric__panel { transform: rotateY(72deg); }
+.btn.dooropen .dooric__glow { opacity: 0.95; }
+.btn.out .dooric__person { transform: translateX(36px) scale(0.72); opacity: 0; }
+
+.status { min-height: 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
+.status:empty { display: none; }
+
+/* divider */
+.divider { display: flex; align-items: center; gap: 12px; color: var(--faint); font-size: 0.72rem; letter-spacing: 0.02em; }
+.divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+
+/* socials */
+.socials { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.social {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  color: var(--ink); font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.social:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+.social svg { width: 18px; height: 18px; }
+
+.foot { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+/* ---------- entrance (gated on html.js) ---------- */
+html.js .fox-stage { opacity: 0; transform: translateY(24px) scale(0.9); }
+html.js .card > * { opacity: 0; transform: translateY(14px); }
+html.js .card { opacity: 0; transform: translateY(26px) scale(0.985); }
+
+html.js .auth.is-in .fox-stage {
+  opacity: 1; transform: translate3d(var(--fox-x,0), var(--fox-y,0), 0);
+  transition: opacity 0.6s ease, transform 0.7s var(--ease-spring);
+}
+html.js .auth.is-in .card {
+  opacity: 1; transform: none;
+  transition: opacity 0.6s ease 0.08s, transform 0.7s var(--ease-out) 0.08s;
+}
+html.js .auth.is-in .card > * {
+  opacity: 1; transform: none;
+  transition: opacity 0.5s ease, transform 0.5s var(--ease-out);
+}
+html.js .auth.is-in .card > :nth-child(2) { transition-delay: 0.16s; }
+html.js .auth.is-in .card > :nth-child(3) { transition-delay: 0.22s; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 400px) {
+  .card { padding: 54px 26px 26px; }
+  .fox-stage { width: 190px; margin-bottom: -36px; }
+  .brand { font-size: 1.9rem; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .orb, .mote, .grain, .fox { animation: none; }
+  html.js .fox-stage,
+  html.js .card,
+  html.js .card > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .paw { transition: transform 0.2s ease; }   /* keep the core interaction, just calmer */
+  .btn.walking .leg, .btn.walking .arm, .btn.walking .person__bob { animation: none !important; }
+}

@@ -1,0 +1,818 @@
+/* =========================================================
+   PREMIUM DOWNLOAD BUTTON
+   VISUAL UPGRADE
+   ORIGINAL ANIMATION POSITIONS PRESERVED
+========================================================= */
+
+:root {
+    --color-text: #ffffff;
+    --color-icon: #00fffc;
+    --color-line: #00fffc;
+
+    --bg: #020405;
+
+    --cyan-glow:
+        rgba(0, 255, 252, .28);
+
+    --cyan-soft:
+        rgba(0, 255, 252, .08);
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+html {
+    box-sizing: border-box;
+
+    -webkit-font-smoothing: antialiased;
+
+    text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+
+    min-height: 100vh;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    font-family:
+        "Inter",
+        Arial,
+        sans-serif;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(0, 255, 252, .055),
+            transparent 24%
+        ),
+
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(0, 255, 252, .035),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(0, 150, 255, .025),
+            transparent 25%
+        ),
+
+        #020405;
+}
+
+
+/* =========================================================
+   PREMIUM BACKGROUND GRID
+========================================================= */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: .18;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255, 255, 255, .018) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, .018) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        60px 60px;
+
+    mask-image:
+        radial-gradient(
+            circle at center,
+            black 0%,
+            transparent 72%
+        );
+
+    -webkit-mask-image:
+        radial-gradient(
+            circle at center,
+            black 0%,
+            transparent 72%
+        );
+}
+
+
+/* =========================================================
+   CENTER AMBIENT GLOW
+========================================================= */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 420px;
+
+    height: 420px;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(0, 255, 252, .07),
+            transparent 68%
+        );
+
+    filter:
+        blur(35px);
+
+    animation:
+        ambientGlow
+        5s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+
+@keyframes ambientGlow {
+
+    from {
+        opacity: .45;
+
+        transform:
+            translate(-50%, -50%)
+            scale(.92);
+    }
+
+    to {
+        opacity: .8;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.08);
+    }
+}
+
+
+/* =========================================================
+   MAIN BUTTON
+   ORIGINAL DIMENSIONS PRESERVED
+========================================================= */
+
+.dl-parachute {
+
+    /* ---------------------------------------------
+       GSAP VARIABLES
+       DO NOT CHANGE
+    --------------------------------------------- */
+
+    --color-text: #fff;
+
+    --color-icon: #00fffc;
+
+    --color-line: #00fffc;
+
+    --svg-y: 0px;
+
+    --arrow-x: 0px;
+
+    --arrow-y: 2px;
+
+    --arrow-r: 0deg;
+
+    --line-opacity: 0;
+
+    --circle-opacity: 1;
+
+    --parachute-o: 1;
+
+    --parachute-y: 0px;
+
+    --parachute-s: 0;
+
+    --line-progress-o: 0;
+
+    --line-progress: 260px;
+
+    --success-y: 12px;
+
+    --success-o: 0;
+
+    --number-y: 12px;
+
+    --number-o: 0;
+
+
+    /* ---------------------------------------------
+       ORIGINAL BUTTON GEOMETRY
+    --------------------------------------------- */
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+    -webkit-appearance:
+        none;
+
+    appearance:
+        none;
+
+    outline:
+        none;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, .09);
+
+    padding:
+        0;
+
+    margin:
+        0;
+
+    cursor:
+        pointer;
+
+    font-size:
+        14px;
+
+    font-weight:
+        600;
+
+    font-family:
+        "Inter",
+        sans-serif;
+
+    position:
+        relative;
+
+    width:
+        120px;
+
+    height:
+        120px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.065),
+            rgba(255,255,255,.018)
+        );
+
+    border-radius:
+        28px;
+
+    box-shadow:
+
+        0 25px 65px
+        rgba(0, 0, 0, .55),
+
+        0 0 0 1px
+        rgba(0, 255, 252, .018),
+
+        inset 0 1px 0
+        rgba(255,255,255,.08),
+
+        inset 0 -1px 0
+        rgba(0,0,0,.35);
+
+    backdrop-filter:
+        blur(14px);
+
+    -webkit-backdrop-filter:
+        blur(14px);
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+
+/* =========================================================
+   BUTTON INNER LIGHT
+========================================================= */
+
+.dl-parachute::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    border-radius: 27px;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(0,255,252,.065),
+            transparent 52%
+        );
+}
+
+
+/* =========================================================
+   BUTTON EDGE
+========================================================= */
+
+.dl-parachute::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 28px;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(0,255,252,.20),
+            transparent 25%,
+            transparent 72%,
+            rgba(0,255,252,.06)
+        );
+
+    opacity: .7;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.dl-parachute:hover {
+
+    transform:
+        translateY(-3px);
+
+    border-color:
+        rgba(0,255,252,.22);
+
+    box-shadow:
+
+        0 32px 75px
+        rgba(0,0,0,.62),
+
+        0 0 32px
+        rgba(0,255,252,.07),
+
+        inset 0 1px 0
+        rgba(255,255,255,.11);
+}
+
+
+/* =========================================================
+   ACTIVE
+========================================================= */
+
+.dl-parachute:active {
+
+    transform:
+        translateY(0)
+        scale(.98);
+}
+
+
+/* =========================================================
+   SVG
+========================================================= */
+
+.dl-parachute svg {
+
+    display:
+        block;
+
+    pointer-events:
+        none;
+}
+
+
+/* =========================================================
+   CIRCLE
+   ORIGINAL POSITION PRESERVED
+========================================================= */
+
+.dl-parachute svg.circle,
+.dl-parachute svg.line {
+
+    width:
+        280px;
+
+    height:
+        124px;
+
+    position:
+        absolute;
+
+    left:
+        -80px;
+
+    stroke-width:
+        3px;
+
+    stroke-linecap:
+        round;
+
+    stroke:
+        var(--color-line);
+
+    fill:
+        none;
+
+    filter:
+        drop-shadow(
+            0 0 5px
+            rgba(0,255,252,.25)
+        );
+}
+
+
+/* =========================================================
+   CIRCLE
+========================================================= */
+
+.dl-parachute svg.circle {
+
+    top:
+        -2px;
+
+    opacity:
+        var(--circle-opacity);
+
+    transform:
+        translateY(var(--svg-y))
+        rotate(180deg);
+}
+
+
+/* =========================================================
+   PROGRESS LINE
+========================================================= */
+
+.dl-parachute svg.line {
+
+    height:
+        128px;
+
+    bottom:
+        -65px;
+
+    opacity:
+        var(--line-opacity);
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.dl-parachute svg.line .progress {
+
+    stroke-width:
+        6px;
+
+    stroke-dasharray:
+        260px;
+
+    opacity:
+        var(--line-progress-o);
+
+    stroke-dashoffset:
+        var(--line-progress);
+
+    filter:
+        drop-shadow(
+            0 0 7px
+            rgba(0,255,252,.5)
+        );
+}
+
+
+/* =========================================================
+   ARROW
+   ORIGINAL POSITION PRESERVED
+========================================================= */
+
+.dl-parachute .arrow {
+
+    position:
+        absolute;
+
+    left:
+        36px;
+
+    top:
+        36px;
+
+    transform:
+
+        translate(
+            var(--arrow-x),
+            var(--arrow-y)
+        )
+
+        rotate(
+            var(--arrow-r)
+        );
+
+    z-index:
+        5;
+
+    filter:
+        drop-shadow(
+            0 0 7px
+            rgba(0,255,252,.28)
+        );
+}
+
+
+/* =========================================================
+   ARROW BASE
+========================================================= */
+
+.dl-parachute .arrow .base {
+
+    fill:
+        var(--color-icon);
+
+    width:
+        48px;
+
+    height:
+        48px;
+}
+
+
+/* =========================================================
+   PARACHUTE
+========================================================= */
+
+.dl-parachute .arrow .parachute {
+
+    position:
+        absolute;
+
+    width:
+        28px;
+
+    height:
+        32px;
+
+    fill:
+        var(--color-icon);
+
+    left:
+        10px;
+
+    bottom:
+        -26px;
+
+    transform-origin:
+        50% 0%;
+
+    opacity:
+        var(--parachute-o);
+
+    transform:
+
+        translateY(
+            var(--parachute-y)
+        )
+
+        scale(
+            var(--parachute-s)
+        );
+
+    filter:
+        drop-shadow(
+            0 0 7px
+            rgba(0,255,252,.3)
+        );
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.dl-parachute .number,
+.dl-parachute .success {
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    right:
+        0;
+
+    top:
+        var(--t, 144px);
+
+    text-align:
+        center;
+
+    color:
+        var(--color-text);
+
+    opacity:
+        var(--o, var(--number-o));
+
+    transform:
+        translateY(
+            var(--y, var(--number-y))
+        );
+
+    font-size:
+        12px;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        .3px;
+
+    text-shadow:
+        0 0 12px
+        rgba(255,255,255,.15);
+}
+
+
+/* =========================================================
+   SUCCESS
+========================================================= */
+
+.dl-parachute .success {
+
+    --t:
+        12px;
+
+    --o:
+        var(--success-o);
+
+    --y:
+        var(--success-y);
+
+    color:
+        #00fffc;
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        1.4px;
+
+    text-transform:
+        uppercase;
+
+    text-shadow:
+        0 0 14px
+        rgba(0,255,252,.45);
+}
+
+
+/* =========================================================
+   SUCCESS INDICATOR
+========================================================= */
+
+.dl-parachute .success::before {
+
+    content:
+        "";
+
+    display:
+        inline-block;
+
+    width:
+        5px;
+
+    height:
+        5px;
+
+    margin-right:
+        7px;
+
+    border-radius:
+        50%;
+
+    background:
+        #00fffc;
+
+    box-shadow:
+        0 0 9px
+        rgba(0,255,252,.75);
+
+    vertical-align:
+        middle;
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.dl-parachute:focus-visible {
+
+    outline:
+        2px solid
+        rgba(0,255,252,.55);
+
+    outline-offset:
+        5px;
+
+    box-shadow:
+
+        0 25px 65px
+        rgba(0,0,0,.55),
+
+        0 0 35px
+        rgba(0,255,252,.12);
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::after {
+
+        animation:
+            none;
+    }
+
+    .dl-parachute {
+
+        transition:
+            none;
+    }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="theme-color" content="#030509">
+
+    <title>Download Animation</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <main class="page">
+
+        <button
+            class="download"
+            id="downloadButton"
+            type="button"
+            aria-label="Download"
+        >
+
+            <!-- Glow -->
+            <span
+                class="download__glow"
+                aria-hidden="true"
+            ></span>
+
+
+            <!-- Progress Ring -->
+            <svg
+                class="download__ring"
+                viewBox="0 0 200 200"
+                aria-hidden="true"
+            >
+
+                <circle
+                    class="ring ring-track"
+                    cx="100"
+                    cy="100"
+                    r="88"
+                ></circle>
+
+                <circle
+                    class="ring ring-progress"
+                    id="progressRing"
+                    cx="100"
+                    cy="100"
+                    r="88"
+                ></circle>
+
+            </svg>
+
+
+            <!-- Main Content -->
+            <span
+                class="download__content"
+                aria-hidden="true"
+            >
+
+                <!-- Percentage -->
+                <span
+                    class="percentage"
+                    id="percentage"
+                ></span>
+
+
+                <!-- Download Icon -->
+                <span
+                    class="download-icon"
+                    id="downloadIcon"
+                >
+
+                    <span class="icon-shaft"></span>
+
+                    <span class="icon-arrow"></span>
+
+                    <span class="icon-base"></span>
+
+                </span>
+
+
+                <!-- Success Check -->
+                <span
+                    class="success-icon"
+                    id="successIcon"
+                >
+
+                    <span class="check-one"></span>
+
+                    <span class="check-two"></span>
+
+                </span>
+
+            </span>
+
+
+            <!-- Completion Particles -->
+            <span
+                class="particles"
+                aria-hidden="true"
+            >
+
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </span>
+
+        </button>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
